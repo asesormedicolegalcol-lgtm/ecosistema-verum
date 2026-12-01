@@ -735,3 +735,21 @@ details.pregunta p{margin:10px 0 0;line-height:1.7;color:#3a4a63}
 blockquote.modelo{margin:18px 0;padding:18px 22px;background:var(--oro-suave);border-left:4px solid var(--oro);border-radius:10px}
 blockquote.modelo p{margin:0 0 10px;font-size:.95rem;line-height:1.65}
 blockquote.modelo p:last-child{margin-bottom:0}
+
+/*---------------- Generador de la solicitud ----------------*/
+.generador{margin:18px 0 28px;padding:22px;background:#fff;border:1px solid #e3d8b8;border-radius:14px;box-shadow:0 10px 30px rgba(11,31,59,.08)}
+.generador-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.generador .campo.ancho{grid-column:1/-1}
+.generador label{display:block;margin-bottom:4px;font-size:.82rem;font-weight:600;color:var(--marca-oscuro)}
+.generador input,.generador select,.generador textarea{width:100%;padding:10px 12px;font:inherit;font-size:.95rem;color:#14223b;background:#fff;border:1px solid #c9d2e0;border-radius:8px}
+.generador input:focus,.generador select:focus,.generador textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
+.generador-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.generador-acciones .boton{cursor:pointer}
+.generador-aviso{font-size:.85rem;color:#3b4b66}
+.generador-vista{padding:26px 30px;background:var(--oro-suave);border-left:4px solid var(--oro);border-radius:10px}
+.generador-vista h3{font-size:.95rem;letter-spacing:.6px;margin:16px 0 6px}
+.generador-vista p{margin:0 0 10px;font-size:.95rem;line-height:1.65}
+.generador-vista ol{margin:0 0 10px 20px;padding:0}
+.generador-vista li{margin-bottom:6px;font-size:.95rem;line-height:1.6}
+.generador-vista .vista-pie{margin:18px 0 0;padding-top:10px;border-top:1px solid #d9c98f;font-size:.78rem;color:#5a4a1a;text-align:center}
+@media (max-width:640px){.generador{padding:16px}.generador-form{grid-template-columns:1fr}.generador-vista{padding:18px}}

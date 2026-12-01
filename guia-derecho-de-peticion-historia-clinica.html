@@ -410,8 +410,35 @@
     </ul>
     <p>Verifique siempre la vigencia de estos plazos: la norma ha tenido modificaciones y pronunciamientos de la Corte Constitucional.</p>
     <div class="seccion-titulo"><div class="linea-oro"></div><h2>Modelo de solicitud</h2></div>
-    <p>Este es un modelo orientativo, que puede adaptar:</p>
-    <blockquote class="modelo"><p><strong>Asunto:</strong> Derecho de petición: solicitud de copia de mi historia clínica completa.</p><p>Señores [nombre de la institución]. Yo, [nombre completo], identificado(a) con [tipo y número de documento], domicilio en [dirección], correo [correo electrónico], en ejercicio del derecho de petición y del derecho a consultar mi historia clínica y a obtener copia de ella (Ley 1751 de 2015, art. 10, lit. g), solicito la entrega de copia completa y legible de mi historia clínica, incluidos registros de ingreso, notas de evolución, órdenes, resultados de exámenes, informes de imágenes diagnósticas, hojas de enfermería, consentimientos informados y epicrisis, correspondiente a las atenciones prestadas entre el [fecha] y el [fecha]. Recibiré la respuesta en la dirección indicada. Adjunto copia de mi documento de identidad. Atentamente, [firma].</p></blockquote>
+    <p>Complete sus datos y obtenga la solicitud lista para imprimir, guardar en PDF o descargar en Word. Todo se procesa en su navegador: los datos que escribe no se envían a ningún servidor. Cada copia lleva el pie de VerumIA.</p>
+    <div id="modelo-peticion" class="generador">
+        <div class="generador-form">
+            <div class="campo"><label for="mp-ciudad">Ciudad</label><input id="mp-ciudad" type="text" autocomplete="address-level2" placeholder="Ej.: Cúcuta"></div>
+            <div class="campo"><label for="mp-fecha">Fecha</label><input id="mp-fecha" type="text"></div>
+            <div class="campo ancho"><label for="mp-inst">Institución a la que se dirige</label><input id="mp-inst" type="text" placeholder="Ej.: Clínica o hospital que le atendió"></div>
+            <div class="campo ancho"><label for="mp-instdir">Dirección de la institución (opcional)</label><input id="mp-instdir" type="text"></div>
+            <div class="campo ancho"><label for="mp-tipo">Tipo de institución</label><select id="mp-tipo"><option value="publica">Pública (hospital, ESE)</option><option value="privada">Privada (clínica, consultorio)</option></select></div>
+            <div class="campo ancho"><label for="mp-nombre">Nombre completo del paciente</label><input id="mp-nombre" type="text" autocomplete="name"></div>
+            <div class="campo"><label for="mp-tipodoc">Tipo de documento</label><select id="mp-tipodoc"><option>C.C.</option><option>T.I.</option><option>C.E.</option><option>Pasaporte</option><option>Registro civil</option></select></div>
+            <div class="campo"><label for="mp-numero">Número de documento</label><input id="mp-numero" type="text" inputmode="numeric"></div>
+            <div class="campo ancho"><label for="mp-dir">Dirección para recibir la respuesta</label><input id="mp-dir" type="text" autocomplete="street-address"></div>
+            <div class="campo"><label for="mp-correo">Correo electrónico (opcional)</label><input id="mp-correo" type="email" autocomplete="email"></div>
+            <div class="campo"><label for="mp-tel">Teléfono (opcional)</label><input id="mp-tel" type="tel" autocomplete="tel"></div>
+            <div class="campo"><label for="mp-desde">Atendido desde</label><input id="mp-desde" type="date"></div>
+            <div class="campo"><label for="mp-hasta">Atendido hasta</label><input id="mp-hasta" type="date"></div>
+            <div class="campo ancho"><label for="mp-extra">Información adicional para los hechos (opcional)</label><textarea id="mp-extra" rows="3" placeholder="Ej.: motivo de la atención, servicio, fecha del procedimiento"></textarea></div>
+        </div>
+        <div class="generador-acciones">
+            <button type="button" id="mp-imprimir" class="boton boton-oro">Imprimir o guardar en PDF</button>
+            <button type="button" id="mp-word" class="boton boton-navy">Descargar en Word</button>
+            <button type="button" id="mp-copiar" class="boton boton-linea">Copiar texto</button>
+            <span id="mp-aviso" class="generador-aviso" role="status"></span>
+        </div>
+        <div class="generador-vista" aria-label="Vista previa de la solicitud">
+            <div id="mp-vista"><noscript><blockquote class="modelo"><p><strong>Asunto:</strong> Derecho de petición: solicitud de copia de mi historia clínica completa.</p><p>Señores [nombre de la institución]. Yo, [nombre completo], identificado(a) con [tipo y número de documento], domicilio en [dirección], correo [correo electrónico], en ejercicio del derecho de petición y del derecho a consultar mi historia clínica y a obtener copia de ella (Ley 1751 de 2015, art. 10, lit. g), solicito la entrega de copia completa y legible de mi historia clínica, incluidos registros de ingreso, notas de evolución, órdenes, resultados de exámenes, informes de imágenes diagnósticas, hojas de enfermería, consentimientos informados y epicrisis, correspondiente a las atenciones prestadas entre el [fecha] y el [fecha]. Recibiré la respuesta en la dirección indicada. Adjunto copia de mi documento de identidad. Atentamente, [firma].</p></blockquote></noscript></div>
+            <p class="vista-pie">Documento elaborado con VerumIA, el asistente jurídico con IA para abogados y peritos. <a href="verumia.html">Conozca VerumIA</a>. Modelo orientativo: no constituye asesoría jurídica.</p>
+        </div>
+    </div>
     <div class="seccion-titulo"><div class="linea-oro"></div><h2>Cómo dejar constancia</h2></div>
     <ul class="lista-limpia">
         <li>Radique la petición en la institución y pida copia con fecha y hora de recepción.</li>
@@ -512,5 +539,6 @@
 </footer>
 
 <script src="js/interactivo.js" defer></script>
+<script src="js/modelo-peticion.js" defer></script>
 </body>
 </html>
