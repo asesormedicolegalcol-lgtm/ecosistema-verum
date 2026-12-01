@@ -322,14 +322,43 @@
         </span>
     </a>
     <button class="nav-boton" onclick="document.getElementById('nav').classList.toggle('abierto')" aria-label="Menú">☰</button>
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="Menú principal">
         <a href="index.html">Inicio</a>
-        <a href="servicios-juridicos.html">Servicios jurídicos</a>
-        <a href="servicios-salud.html">Servicios en salud</a>
-        <a href="verumia.html" class="activo">VerumIA</a>
-        <a href="lex-verum-pro.html">Lex Verum Pro</a>
-        <a href="verum-health.html">Verum Health</a>
-        <a href="verum-status.html">Verum Status</a>
+        <div class="nav-grupo">
+            <a href="servicios-juridicos.html" class="nav-principal">Servicios <span class="caret" aria-hidden="true">▾</span></a>
+            <div class="submenu">
+                <span class="sub-etiqueta">Jurídico</span>
+                <a href="servicios-juridicos.html">Todos los servicios jurídicos</a>
+                <a href="negligencia-medica.html">Abogado en negligencia médica</a>
+                <a href="abogado-derecho-medico.html">Abogado en derecho médico</a>
+                <span class="sub-etiqueta">Pericial</span>
+                <a href="perito-medico.html">Perito médico</a>
+                <a href="dictamen-pericial-medico-legal.html">Dictamen pericial médico-legal</a>
+                <a href="calificacion-perdida-capacidad-laboral-pcl.html">Calificación de PCL</a>
+                <a href="contradiccion-dictamen-pericial.html">Contradicción de dictamen</a>
+                <span class="sub-etiqueta">Salud</span>
+                <a href="servicios-salud.html">Servicios en salud</a>
+            </div>
+        </div>
+        <div class="nav-grupo">
+            <a href="index.html#aplicaciones" class="nav-principal activo">Aplicaciones <span class="caret" aria-hidden="true">▾</span></a>
+            <div class="submenu">
+                <span class="sub-etiqueta">Software</span>
+                <a href="verumia.html" class="activo">VerumIA · Windows</a>
+                <a href="lex-verum-pro.html">Lex Verum Pro · Android</a>
+                <a href="verum-health.html">Verum Health · historia clínica</a>
+                <a href="verum-status.html">Verum Status · vigilancia judicial</a>
+            </div>
+        </div>
+        <div class="nav-grupo">
+            <a href="guia-como-demandar-por-negligencia-medica.html" class="nav-principal">Guías <span class="caret" aria-hidden="true">▾</span></a>
+            <div class="submenu">
+                <span class="sub-etiqueta">Responsabilidad médica</span>
+                <a href="guia-como-demandar-por-negligencia-medica.html">Cómo demandar por negligencia médica</a>
+                <a href="guia-plazos-para-reclamar-por-responsabilidad-medica.html">Plazos para reclamar</a>
+                <a href="guia-historia-clinica-como-prueba-negligencia-medica.html">La historia clínica como prueba</a>
+            </div>
+        </div>
         <a href="libro.html">La Ingeniería de la Verdad</a>
         <a href="perfil.html">Perfil</a>
         <a href="soporte.html" class="cta-nav">Contacto</a>
