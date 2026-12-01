@@ -6,8 +6,12 @@
     var raiz = document.getElementById('modelo-peticion');
     if (!raiz) { return; }
 
+    var URL_VERUMIA = 'https://ecosistemaverum.com/verumia.html';
+    var CORREO = 'edmlegal.especializados@gmail.com';
+    var TEL = '+57 320 241 3579';
+    var URL_WA = 'https://wa.me/573202413579';
     var PIE = 'Documento elaborado con VerumIA, el asistente jurídico con IA para abogados y peritos. ecosistemaverum.com/verumia.html';
-    var AVISO = 'Modelo orientativo: no constituye asesoría jurídica ni reemplaza la revisión de un abogado.';
+    var AVISO = 'Aviso: este documento es un modelo generado por una herramienta informativa. Su uso, diligenciamiento, firma y presentación son responsabilidad directa de la persona que lo imprime. No constituye asesoría jurídica ni reemplaza la revisión de un abogado.';
 
     function $(id) { return document.getElementById(id); }
     function v(id) { return ($(id).value || '').replace(/\s+/g, ' ').trim(); }
@@ -181,18 +185,27 @@
         }).join('\n');
     }
 
-    function documentoCompleto(cuerpo, paraWord) {
-        var estilo = 'body{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.5;color:#000;margin:2cm 2cm 3cm}' +
+    function contactoHtml() {
+        return '<a href="' + URL_VERUMIA + '">ecosistemaverum.com/verumia.html</a> &middot; ' +
+            '<a href="mailto:' + CORREO + '">' + CORREO + '</a> &middot; ' +
+            'WhatsApp <a href="' + URL_WA + '">' + TEL + '</a>';
+    }
+
+    function documentoCompleto(cuerpo) {
+        var estilo = 'body{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.5;color:#000;margin:0}' +
             'h3{font-size:12pt;margin:16px 0 6px;letter-spacing:.5px}p{margin:0 0 10px;text-align:justify}ol{margin:0 0 10px 18px;padding:0}li{margin-bottom:6px;text-align:justify}' +
             'p.doc{margin:0 0 3px 26px;font-weight:bold;text-align:left}p.sub{margin:0 0 2px 52px;text-align:left}' +
-            '.pie{margin-top:28px;padding-top:8px;border-top:1px solid #888;font:9pt Arial,sans-serif;color:#444;text-align:center}' +
-            '@page{size:letter;margin:1.8cm}' +
-            (paraWord ? '' : '@media print{.pie{position:fixed;left:0;right:0;bottom:0;background:#fff;margin:0}body{margin:0 0 2.2cm}}');
-        var pie = '<div class="pie">' + esc(PIE) + '<br>' + esc(AVISO) + '</div>';
-        var cab = paraWord
-            ? '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
-            : '<html lang="es">';
-        return '<!DOCTYPE html>' + cab + '<head><meta charset="utf-8"><title>Solicitud de historia clínica</title><style>' + estilo + '</style></head><body>' + cuerpo + pie + '</body></html>';
+            'a{color:#0b3a7a;text-decoration:none}' +
+            '.cab,.pie{font:8.5pt Arial,sans-serif;color:#333;text-align:center;line-height:1.35}' +
+            '.cab{padding:0 0 6px;border-bottom:1.5px solid #b08d1e}.cab strong{font-size:10pt;color:#0b1f3b}' +
+            '.pie{padding-top:6px;border-top:1px solid #888}.pie .aviso{margin-top:3px;color:#555}' +
+            '@page{size:letter;margin:1.4cm 1.8cm}' +
+            '@media print{.cab{position:fixed;top:0;left:0;right:0;background:#fff}.pie{position:fixed;left:0;right:0;bottom:0;background:#fff}.cuerpo{padding:1.9cm 0 3.2cm}}' +
+            '@media screen{.cuerpo{padding:24px 40px}}';
+        var cab = '<div class="cab"><strong>VerumIA</strong> &middot; asistente jur&iacute;dico con IA para abogados y peritos<br>' + contactoHtml() + '</div>';
+        var pie = '<div class="pie">' + esc(PIE) + '<br>' + contactoHtml() + '<div class="aviso">' + esc(AVISO) + '</div></div>';
+        return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Solicitud de historia clínica</title><style>' + estilo + '</style></head><body>' +
+            cab + '<div class="cuerpo">' + cuerpo + '</div>' + pie + '</body></html>';
     }
 
     function actualizar() {
@@ -200,13 +213,18 @@
     }
 
     function imprimir() {
+        if (!$('mp-acepto').checked) {
+            $('mp-aviso').textContent = 'Marque la casilla de responsabilidad para imprimir.';
+            return;
+        }
+        $('mp-aviso').textContent = '';
         var marco = document.createElement('iframe');
         marco.setAttribute('aria-hidden', 'true');
         marco.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
         document.body.appendChild(marco);
         var d = marco.contentWindow.document;
         d.open();
-        d.write(documentoCompleto(aHtml(construir()), false));
+        d.write(documentoCompleto(aHtml(construir())));
         d.close();
         setTimeout(function () {
             marco.contentWindow.focus();
@@ -248,5 +266,10 @@
     $('mp-todo').addEventListener('click', function () { marcarTodo(true); });
     $('mp-nada').addEventListener('click', function () { marcarTodo(false); });
     $('mp-imprimir').addEventListener('click', imprimir);
+    $('mp-acepto').addEventListener('change', function () {
+        $('mp-imprimir').disabled = !$('mp-acepto').checked;
+        if ($('mp-acepto').checked) { $('mp-aviso').textContent = ''; }
+    });
+    $('mp-imprimir').disabled = !$('mp-acepto').checked;
     actualizar();
 })();
