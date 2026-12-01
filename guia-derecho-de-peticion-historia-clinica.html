@@ -411,7 +411,7 @@
     </ul>
     <p>Verifique siempre la vigencia de estos plazos: la norma ha tenido modificaciones y pronunciamientos de la Corte Constitucional.</p>
     <div class="seccion-titulo"><div class="linea-oro"></div><h2>Modelo de solicitud</h2></div>
-    <p>Complete sus datos y obtenga la solicitud lista para imprimir o guardar en PDF (al imprimir, elija «Guardar como PDF»). Incluye la lista de documentos que puede pedir (historia clínica médica, notas de enfermería, laboratorios, imágenes, consentimiento informado, epicrisis, entre otros): desmarque los que no necesite. Todo se procesa en su navegador: los datos que escribe no se envían a ningún servidor. Cada copia lleva el pie de VerumIA.</p>
+    <p>Complete sus datos y obtenga la solicitud en un PDF listo para imprimir. Incluye la lista de documentos que puede pedir (historia clínica médica, notas de enfermería, laboratorios, imágenes, consentimiento informado, epicrisis, entre otros): desmarque los que no necesite. Todo se procesa en su navegador: los datos que escribe no se envían a ningún servidor. El PDF se genera con restricciones (solo permite imprimir, sin editar ni copiar), que respetan Acrobat y los visores comunes, y cada hoja lleva el encabezado y el pie de VerumIA. La vista previa no se puede copiar: el documento limpio es el PDF.</p>
     <div id="modelo-peticion" class="generador">
         <div class="generador-form">
             <div class="campo"><label for="mp-ciudad">Ciudad</label><input id="mp-ciudad" type="text" autocomplete="address-level2" placeholder="Ej.: Cúcuta"></div>
@@ -453,10 +453,11 @@
         </div>
         <div class="generador-responsabilidad"><label class="mp-op"><input type="checkbox" id="mp-acepto"> <span><strong>Uso bajo mi responsabilidad.</strong> Entiendo que este documento es un modelo orientativo generado por una herramienta informativa, y que su uso, diligenciamiento, firma y presentación son responsabilidad directa de quien lo imprime. No constituye asesoría jurídica.</span></label></div>
         <div class="generador-acciones">
-            <button type="button" id="mp-imprimir" class="boton boton-oro" disabled>Imprimir o guardar en PDF</button>
+            <button type="button" id="mp-imprimir" class="boton boton-oro" disabled>Generar PDF protegido</button>
             <span id="mp-aviso" class="generador-aviso" role="status"></span>
         </div>
         <div class="generador-vista" aria-label="Vista previa de la solicitud">
+            <p class="vista-nota"><strong>Vista previa.</strong> Para obtener el documento, genere el PDF.</p>
             <p class="vista-cab"><strong>VerumIA</strong> &middot; asistente jurídico con IA para abogados y peritos<br><a href="https://ecosistemaverum.com/verumia.html">ecosistemaverum.com/verumia.html</a> &middot; <a href="mailto:edmlegal.especializados@gmail.com">edmlegal.especializados@gmail.com</a> &middot; WhatsApp <a href="https://wa.me/573202413579" target="_blank" rel="noopener">+57 320 241 3579</a></p>
             <div id="mp-vista"><noscript><blockquote class="modelo"><p>Active JavaScript para generar la solicitud. Puede pedir la historia clínica por escrito indicando su nombre, documento, dirección, el período de atención y los documentos que necesita (historia clínica médica, notas de enfermería, laboratorios, imágenes diagnósticas, consentimiento informado, epicrisis).</p></blockquote></noscript></div>
             <p class="vista-pie">Documento elaborado con VerumIA, el asistente jurídico con IA para abogados y peritos. <a href="verumia.html">Conozca VerumIA</a> &middot; <a href="mailto:edmlegal.especializados@gmail.com">edmlegal.especializados@gmail.com</a> &middot; WhatsApp <a href="https://wa.me/573202413579" target="_blank" rel="noopener">+57 320 241 3579</a><br>Aviso: modelo generado por una herramienta informativa. Su uso, diligenciamiento, firma y presentación son responsabilidad directa de la persona que lo imprime. No constituye asesoría jurídica.</p>
@@ -562,6 +563,7 @@
 </footer>
 
 <script src="js/interactivo.js" defer></script>
+<script src="js/vendor/jspdf.umd.min.js" defer></script>
 <script src="js/modelo-peticion.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* Generador de la solicitud de historia clínica (derecho de petición).
    Todo ocurre en el navegador: los datos escritos no se envían a ningún servidor.
-   Cada copia impresa o descargada lleva el pie de VerumIA. */
+   El PDF se genera con jsPDF (js/vendor/jspdf.umd.min.js, MIT) y se marca con permisos:
+   solo impresión (sin edición ni copia). Cada hoja lleva encabezado y pie de VerumIA. */
 (function () {
     'use strict';
     var raiz = document.getElementById('modelo-peticion');
@@ -10,7 +11,7 @@
     var CORREO = 'edmlegal.especializados@gmail.com';
     var TEL = '+57 320 241 3579';
     var URL_WA = 'https://wa.me/573202413579';
-    var PIE = 'Documento elaborado con VerumIA, el asistente jurídico con IA para abogados y peritos. ecosistemaverum.com/verumia.html';
+    var PIE = 'Documento elaborado con VerumIA, el asistente jurídico con IA para abogados y peritos.';
     var AVISO = 'Aviso: este documento es un modelo generado por una herramienta informativa. Su uso, diligenciamiento, firma y presentación son responsabilidad directa de la persona que lo imprime. No constituye asesoría jurídica ni reemplaza la revisión de un abogado.';
 
     function $(id) { return document.getElementById(id); }
@@ -53,7 +54,9 @@
         return res;
     }
 
-    // Devuelve el documento como lista de bloques {t: 'p'|'h'|'li'|'doc'|'sub', x: texto}
+    // Devuelve el documento como lista de bloques:
+    //  p (párrafo), h (título), li (ítem numerado), doc/sub (lista de documentos),
+    //  asunto (etiqueta en negrita + texto), firma (líneas)
     function construir() {
         var privada = $('mp-tipo').value === 'privada';
         var quien = $('mp-quien').value; // propio | menor | fallecido
@@ -84,7 +87,7 @@
         b.push({ t: 'p', x: 'Señores' });
         b.push({ t: 'p', x: inst });
         if (v('mp-instdir')) { b.push({ t: 'p', x: v('mp-instdir') }); }
-        b.push({ t: 'p', x: '<b>Asunto:</b> Derecho de petición: solicitud de copia de la historia clínica.', html: true });
+        b.push({ t: 'asunto', e: 'Asunto:', x: 'Derecho de petición: solicitud de copia de la historia clínica.' });
 
         var calidad = '';
         var sujeto = 'mi historia clínica';
@@ -145,92 +148,207 @@
         b.push({ t: 'p', x: notif + '.' });
         b.push({ t: 'p', x: 'Quedo atento(a) a su respuesta dentro de los términos que fija la ley.' });
         b.push({ t: 'p', x: 'Atentamente,' });
-        b.push({ t: 'p', x: '<br><br>______________________________<br>' + esc(nombre) + '<br>' + esc(tipoDoc) + ' No. ' + esc(numero), html: true });
+        b.push({ t: 'firma', lineas: ['', '', '______________________________', nombre, tipoDoc + ' No. ' + numero] });
         return b;
     }
 
+    // ---- Vista previa en pantalla ----
     function aHtml(bloques) {
         var out = [];
         var enLista = false;
         var n = 0;
         bloques.forEach(function (bl) {
-            var texto = bl.html ? bl.x : esc(bl.x);
             if (bl.t === 'li') {
                 if (!enLista) { out.push('<ol start="' + (n + 1) + '">'); enLista = true; }
                 n += 1;
-                out.push('<li>' + texto + '</li>');
+                out.push('<li>' + esc(bl.x) + '</li>');
                 return;
             }
             if (enLista) { out.push('</ol>'); enLista = false; }
-            if (bl.t === 'doc' || bl.t === 'sub') {
-                out.push('<p class="' + bl.t + '">' + texto + '</p>');
-                return;
-            }
-            if (bl.t === 'h') { n = 0; }
-            out.push(bl.t === 'h' ? '<h3>' + texto + '</h3>' : '<p>' + texto + '</p>');
+            if (bl.t === 'doc' || bl.t === 'sub') { out.push('<p class="' + bl.t + '">' + esc(bl.x) + '</p>'); return; }
+            if (bl.t === 'asunto') { out.push('<p><b>' + esc(bl.e) + '</b> ' + esc(bl.x) + '</p>'); return; }
+            if (bl.t === 'firma') { out.push('<p>' + bl.lineas.map(function (l) { return l ? esc(l) : '&nbsp;'; }).join('<br>') + '</p>'); return; }
+            if (bl.t === 'h') { n = 0; out.push('<h3>' + esc(bl.x) + '</h3>'); return; }
+            out.push('<p>' + esc(bl.x) + '</p>');
         });
         if (enLista) { out.push('</ol>'); }
         return out.join('\n');
-    }
-
-    function aTexto(bloques) {
-        var n = 0;
-        return bloques.map(function (bl) {
-            var t = bl.html ? bl.x.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '') : bl.x;
-            if (bl.t === 'h') { n = 0; return '\n' + t; }
-            if (bl.t === 'li') { n += 1; return n + '. ' + t; }
-            if (bl.t === 'sub') { return '      ' + t; }
-            if (bl.t === 'doc') { return '   ' + t; }
-            return t;
-        }).join('\n');
-    }
-
-    function contactoHtml() {
-        return '<a href="' + URL_VERUMIA + '">ecosistemaverum.com/verumia.html</a> &middot; ' +
-            '<a href="mailto:' + CORREO + '">' + CORREO + '</a> &middot; ' +
-            'WhatsApp <a href="' + URL_WA + '">' + TEL + '</a>';
-    }
-
-    function documentoCompleto(cuerpo) {
-        var estilo = 'body{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.5;color:#000;margin:0}' +
-            'h3{font-size:12pt;margin:16px 0 6px;letter-spacing:.5px}p{margin:0 0 10px;text-align:justify}ol{margin:0 0 10px 18px;padding:0}li{margin-bottom:6px;text-align:justify}' +
-            'p.doc{margin:0 0 3px 26px;font-weight:bold;text-align:left}p.sub{margin:0 0 2px 52px;text-align:left}' +
-            'a{color:#0b3a7a;text-decoration:none}' +
-            '.cab,.pie{font:8.5pt Arial,sans-serif;color:#333;text-align:center;line-height:1.35}' +
-            '.cab{padding:0 0 6px;border-bottom:1.5px solid #b08d1e}.cab strong{font-size:10pt;color:#0b1f3b}' +
-            '.pie{padding-top:6px;border-top:1px solid #888}.pie .aviso{margin-top:3px;color:#555}' +
-            '@page{size:letter;margin:1.4cm 1.8cm}' +
-            '@media print{.cab{position:fixed;top:0;left:0;right:0;background:#fff}.pie{position:fixed;left:0;right:0;bottom:0;background:#fff}.cuerpo{padding:1.9cm 0 3.2cm}}' +
-            '@media screen{.cuerpo{padding:24px 40px}}';
-        var cab = '<div class="cab"><strong>VerumIA</strong> &middot; asistente jur&iacute;dico con IA para abogados y peritos<br>' + contactoHtml() + '</div>';
-        var pie = '<div class="pie">' + esc(PIE) + '<br>' + contactoHtml() + '<div class="aviso">' + esc(AVISO) + '</div></div>';
-        return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Solicitud de historia clínica</title><style>' + estilo + '</style></head><body>' +
-            cab + '<div class="cuerpo">' + cuerpo + '</div>' + pie + '</body></html>';
     }
 
     function actualizar() {
         $('mp-vista').innerHTML = aHtml(construir());
     }
 
-    function imprimir() {
+    // ---- PDF protegido (jsPDF) ----
+    function claveAleatoria() {
+        var s = '';
+        var a = new Uint8Array(24);
+        (window.crypto || window.msCrypto).getRandomValues(a);
+        for (var i = 0; i < a.length; i++) { s += ('0' + a[i].toString(16)).slice(-2); }
+        return s;
+    }
+
+    function generarPdf() {
+        var aviso = $('mp-aviso');
         if (!$('mp-acepto').checked) {
-            $('mp-aviso').textContent = 'Marque la casilla de responsabilidad para imprimir.';
+            aviso.textContent = 'Marque la casilla de responsabilidad para generar el PDF.';
             return;
         }
-        $('mp-aviso').textContent = '';
-        var marco = document.createElement('iframe');
-        marco.setAttribute('aria-hidden', 'true');
-        marco.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-        document.body.appendChild(marco);
-        var d = marco.contentWindow.document;
-        d.open();
-        d.write(documentoCompleto(aHtml(construir())));
-        d.close();
-        setTimeout(function () {
-            marco.contentWindow.focus();
-            marco.contentWindow.print();
-            setTimeout(function () { document.body.removeChild(marco); }, 2000);
-        }, 300);
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            aviso.textContent = 'No se pudo cargar el generador de PDF. Recargue la página e intente de nuevo.';
+            return;
+        }
+        aviso.textContent = '';
+        var doc = new window.jspdf.jsPDF({
+            unit: 'pt',
+            format: 'letter',
+            compress: true,
+            encryption: { userPassword: '', ownerPassword: claveAleatoria(), userPermissions: ['print'] }
+        });
+        doc.setProperties({
+            title: 'Solicitud de historia clínica',
+            subject: 'Derecho de petición',
+            author: 'VerumIA',
+            creator: 'VerumIA - ecosistemaverum.com'
+        });
+
+        var W = 612, H = 792;
+        var MX = 62;                       // margen lateral
+        var TOP = 78;                      // inicio del cuerpo (debajo del encabezado)
+        var BOTTOM = H - 104;              // fin del cuerpo (encima del pie)
+        var ANCHO = W - 2 * MX;
+        var TAM = 11, INTERLINEA = 15.5;
+        var y = TOP;
+
+        function nuevaPagina() { doc.addPage(); y = TOP; }
+        function asegurar(alto) { if (y + alto > BOTTOM) { nuevaPagina(); } }
+
+        function escribir(texto, x, ancho, estilo) {
+            doc.setFont('times', estilo || 'normal');
+            doc.setFontSize(TAM);
+            var lineas = doc.splitTextToSize(texto, ancho);
+            lineas.forEach(function (l) {
+                asegurar(INTERLINEA);
+                doc.text(l, x, y);
+                y += INTERLINEA;
+            });
+        }
+
+        var n = 0;
+        construir().forEach(function (bl) {
+            if (bl.t === 'h') {
+                n = 0;
+                asegurar(INTERLINEA * 3);
+                y += 8;
+                doc.setFont('times', 'bold');
+                doc.setFontSize(TAM);
+                doc.text(bl.x, MX, y);
+                y += INTERLINEA;
+                return;
+            }
+            if (bl.t === 'li') {
+                n += 1;
+                var rot = n + '.';
+                var lineas = doc.setFont('times', 'normal').setFontSize(TAM).splitTextToSize(bl.x, ANCHO - 24);
+                asegurar(INTERLINEA);
+                doc.text(rot, MX + 2, y);
+                lineas.forEach(function (l, i) {
+                    if (i > 0) { asegurar(INTERLINEA); }
+                    doc.text(l, MX + 24, y);
+                    y += INTERLINEA;
+                });
+                y += 3;
+                return;
+            }
+            if (bl.t === 'doc') { escribir(bl.x, MX + 24, ANCHO - 24, 'bold'); return; }
+            if (bl.t === 'sub') { escribir(bl.x, MX + 48, ANCHO - 48, 'normal'); return; }
+            if (bl.t === 'asunto') {
+                asegurar(INTERLINEA * 2);
+                doc.setFont('times', 'bold').setFontSize(TAM);
+                doc.text(bl.e, MX, y);
+                var ancho = doc.getTextWidth(bl.e + ' ');
+                doc.setFont('times', 'normal');
+                var ls = doc.splitTextToSize(bl.x, ANCHO - ancho);
+                ls.forEach(function (l, i) {
+                    if (i > 0) { asegurar(INTERLINEA); }
+                    doc.text(l, MX + (i === 0 ? ancho : 0), y);
+                    y += INTERLINEA;
+                });
+                y += 6;
+                return;
+            }
+            if (bl.t === 'firma') {
+                asegurar(INTERLINEA * bl.lineas.length);
+                bl.lineas.forEach(function (l) {
+                    doc.setFont('times', 'normal').setFontSize(TAM);
+                    doc.text(l, MX, y);
+                    y += INTERLINEA;
+                });
+                return;
+            }
+            // párrafo
+            escribir(bl.x, MX, ANCHO, 'normal');
+            y += 5;
+        });
+
+        // Encabezado y pie en todas las hojas (se dibujan al final: no pisan el texto)
+        var total = doc.getNumberOfPages();
+        function lineaContacto(yy, tam) {
+            doc.setFontSize(tam);
+            doc.setFont('helvetica', 'normal');
+            var t1 = 'ecosistemaverum.com/verumia.html', t2 = CORREO, t3 = 'WhatsApp ' + TEL;
+            var sep = '  ·  ';
+            var w1 = doc.getTextWidth(t1), w2 = doc.getTextWidth(t2), w3 = doc.getTextWidth(t3), ws = doc.getTextWidth(sep);
+            var x = (W - (w1 + w2 + w3 + 2 * ws)) / 2;
+            doc.setTextColor(11, 58, 122);
+            doc.textWithLink(t1, x, yy, { url: URL_VERUMIA });
+            doc.setTextColor(90, 90, 90);
+            doc.text(sep, x + w1, yy);
+            doc.setTextColor(11, 58, 122);
+            doc.textWithLink(t2, x + w1 + ws, yy, { url: 'mailto:' + CORREO });
+            doc.setTextColor(90, 90, 90);
+            doc.text(sep, x + w1 + ws + w2, yy);
+            doc.setTextColor(11, 58, 122);
+            doc.textWithLink(t3, x + w1 + 2 * ws + w2, yy, { url: URL_WA });
+            doc.setTextColor(0, 0, 0);
+        }
+        for (var p = 1; p <= total; p++) {
+            doc.setPage(p);
+            // encabezado
+            var tA = 'VerumIA', tB = '  ·  asistente jurídico con IA para abogados y peritos';
+            doc.setFont('helvetica', 'bold').setFontSize(11);
+            var wA = doc.getTextWidth(tA);
+            doc.setFont('helvetica', 'normal').setFontSize(8.5);
+            var wB = doc.getTextWidth(tB);
+            var x0 = (W - (wA + wB)) / 2;
+            doc.setFont('helvetica', 'bold').setFontSize(11);
+            doc.setTextColor(11, 31, 59);
+            doc.text(tA, x0, 34);
+            doc.setFont('helvetica', 'normal').setFontSize(8.5);
+            doc.setTextColor(60, 60, 60);
+            doc.text(tB, x0 + wA, 34);
+            lineaContacto(47, 8.5);
+            doc.setDrawColor(176, 141, 30);
+            doc.setLineWidth(1.2);
+            doc.line(MX, 56, W - MX, 56);
+            // pie
+            doc.setDrawColor(150, 150, 150);
+            doc.setLineWidth(0.6);
+            doc.line(MX, H - 92, W - MX, H - 92);
+            doc.setFont('helvetica', 'normal').setFontSize(8);
+            doc.setTextColor(60, 60, 60);
+            doc.text(PIE, W / 2, H - 80, { align: 'center' });
+            lineaContacto(H - 69, 8);
+            doc.setFontSize(7.2);
+            doc.setTextColor(95, 95, 95);
+            var avisoLineas = doc.splitTextToSize(AVISO, ANCHO);
+            avisoLineas.forEach(function (l, i) { doc.text(l, W / 2, H - 57 + i * 9, { align: 'center' }); });
+            doc.setFontSize(7.5);
+            doc.text('Página ' + p + ' de ' + total, W - MX, H - 22, { align: 'right' });
+            doc.setTextColor(0, 0, 0);
+        }
+        doc.save('solicitud-historia-clinica.pdf');
+        aviso.textContent = 'PDF generado. Está protegido: solo permite imprimir.';
     }
 
     function marcarTodo(valor) {
@@ -256,6 +374,15 @@
     var items = raiz.querySelectorAll('.mp-i');
     for (var q = 0; q < items.length; q++) { items[q].addEventListener('change', actualizar); }
 
+
+    // La vista previa no se puede seleccionar ni copiar (disuasión: el documento limpio es el PDF)
+    var vistaCaja = raiz.querySelector ? raiz.querySelector('.generador-vista') : null;
+    if (vistaCaja && vistaCaja.addEventListener) {
+        ['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach(function (ev) {
+            vistaCaja.addEventListener(ev, function (e) { e.preventDefault(); });
+        });
+    }
+
     $('mp-fecha').value = fechaHoy();
     ['mp-ciudad', 'mp-fecha', 'mp-inst', 'mp-instdir', 'mp-tipo', 'mp-quien', 'mp-nombre', 'mp-tipodoc', 'mp-numero', 'mp-dir', 'mp-correo', 'mp-tel',
         'mp-desde', 'mp-hasta', 'mp-extra', 'mp-pac-nombre', 'mp-pac-doc', 'mp-parentesco', 'mp-fallec', 'mp-electronico'].forEach(function (id) {
@@ -265,7 +392,7 @@
     });
     $('mp-todo').addEventListener('click', function () { marcarTodo(true); });
     $('mp-nada').addEventListener('click', function () { marcarTodo(false); });
-    $('mp-imprimir').addEventListener('click', imprimir);
+    $('mp-imprimir').addEventListener('click', generarPdf);
     $('mp-acepto').addEventListener('change', function () {
         $('mp-imprimir').disabled = !$('mp-acepto').checked;
         if ($('mp-acepto').checked) { $('mp-aviso').textContent = ''; }

@@ -799,3 +799,9 @@ blockquote.modelo p:last-child{margin-bottom:0}
 .generador-responsabilidad{margin:14px 0 0;padding:10px 14px;background:#fff6e0;border:1px solid #e0c36a;border-radius:9px}
 .generador-responsabilidad .mp-op{margin:0;font-size:.85rem;line-height:1.45}
 .generador .boton[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+
+/* vista previa protegida */
+.generador-vista{position:relative;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+.generador-vista::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27520%27%20height=%27320%27%3E%3Ctext%20x=%27260%27%20y=%27170%27%20transform=%27rotate%28-28%20260%20160%29%27%20text-anchor=%27middle%27%20font-family=%27Arial,Helvetica,sans-serif%27%20font-weight=%27bold%27%20font-size=%2752%27%20fill=%27rgb%2811,31,59%29%27%20fill-opacity=%270.13%27%3EVISTA%20PREVIA%3C/text%3E%3C/svg%3E");background-repeat:repeat;pointer-events:none;z-index:2}
+.generador-vista *{-webkit-user-drag:none}
+.vista-nota{margin:0 0 8px;font-size:.8rem;color:#5a4a1a}

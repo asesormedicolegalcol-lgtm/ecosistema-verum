@@ -1,0 +1,14 @@
+jsPDF 2.5.1 (MIT) - copia local con UN parche
+===========================================
+Origen: https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
+        (identico a https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js)
+SHA-256 del archivo original: 98ccf17aa10c20bb1301762618fcc9b6ab3a4e7f26b6071d64d0b41154df3875
+Licencia: MIT (James Hall, yWorks GmbH).
+
+Parche aplicado (1 cambio en la funcion pdfEscape):
+  Al cifrar un PDF, jsPDF escribia las cadenas cifradas sin escapar el byte 0x0D (retorno de carro).
+  Los lectores de PDF lo normalizan a 0x0A y al descifrar cambia un caracter: enlaces como
+  "https://bcosistemaverum.com" o correos con una letra distinta (probado: fallaba en 26 de 40 PDF).
+  Se agrega .replace(/\r/g,"\\r") para escribirlo como la secuencia \r.
+SHA-256 del archivo parcheado: 5a754dbc333ae8742600352814592a5c890e1ef71df1c28166c7f3f3b7d02914
+Si se actualiza jsPDF, repetir la prueba de enlaces con PDF cifrados antes de publicar.
