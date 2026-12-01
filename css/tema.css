@@ -730,3 +730,8 @@ details.pregunta p{margin:10px 0 0;line-height:1.7;color:#3a4a63}
 @media (max-width:999px){
     .figura-lateral{max-width:420px;margin:0 auto 22px}
 }
+
+/*---------------- Modelo de solicitud ----------------*/
+blockquote.modelo{margin:18px 0;padding:18px 22px;background:var(--oro-suave);border-left:4px solid var(--oro);border-radius:10px}
+blockquote.modelo p{margin:0 0 10px;font-size:.95rem;line-height:1.65}
+blockquote.modelo p:last-child{margin-bottom:0}
