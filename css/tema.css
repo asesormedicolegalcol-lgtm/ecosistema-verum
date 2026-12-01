@@ -805,3 +805,20 @@ blockquote.modelo p:last-child{margin-bottom:0}
 .generador-vista::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27520%27%20height=%27320%27%3E%3Ctext%20x=%27260%27%20y=%27170%27%20transform=%27rotate%28-28%20260%20160%29%27%20text-anchor=%27middle%27%20font-family=%27Arial,Helvetica,sans-serif%27%20font-weight=%27bold%27%20font-size=%2752%27%20fill=%27rgb%2811,31,59%29%27%20fill-opacity=%270.13%27%3EVISTA%20PREVIA%3C/text%3E%3C/svg%3E");background-repeat:repeat;pointer-events:none;z-index:2}
 .generador-vista *{-webkit-user-drag:none}
 .vista-nota{margin:0 0 8px;font-size:.8rem;color:#5a4a1a}
+
+/* enlaces dentro del texto */
+.pagina-texto .seccion-clara .contenedor p a:not(.boton),
+.pagina-texto .seccion-clara .contenedor li a:not(.boton),
+.pagina-texto .seccion-clara .contenedor summary a:not(.boton),
+.pagina-texto .seccion-clara .contenedor .tarjeta p a:not(.boton){
+    color:#0b4fa8;font-weight:600;
+    text-decoration:underline;text-decoration-color:rgba(11,79,168,.55);
+    text-decoration-thickness:1.5px;text-underline-offset:3px;
+}
+.pagina-texto .seccion-clara .contenedor p a:not(.boton):hover,
+.pagina-texto .seccion-clara .contenedor li a:not(.boton):hover,
+.pagina-texto .seccion-clara .contenedor .tarjeta p a:not(.boton):hover{
+    color:#073a7d;text-decoration-color:currentColor;background:rgba(212,166,42,.16);
+}
+.pagina-texto .seccion-clara .contenedor p a:not(.boton):visited,
+.pagina-texto .seccion-clara .contenedor li a:not(.boton):visited{color:#4a3c93}
