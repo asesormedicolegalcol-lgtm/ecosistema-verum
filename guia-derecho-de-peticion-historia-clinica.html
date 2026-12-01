@@ -419,7 +419,7 @@
             <div class="campo ancho"><label for="mp-inst">Institución a la que se dirige</label><input id="mp-inst" type="text" placeholder="Ej.: Clínica u hospital que le atendió"></div>
             <div class="campo ancho"><label for="mp-instdir">Dirección de la institución (opcional)</label><input id="mp-instdir" type="text"></div>
             <div class="campo"><label for="mp-tipo">Tipo de institución</label><select id="mp-tipo"><option value="publica">Pública (hospital, ESE)</option><option value="privada">Privada (clínica, consultorio)</option></select></div>
-            <div class="campo"><label for="mp-quien">¿Para quién pide la historia clínica?</label><select id="mp-quien"><option value="propio">Para mí</option><option value="menor">Para mi hijo(a) menor de edad</option><option value="fallecido">Para un familiar fallecido</option></select></div>
+            <div class="campo"><label for="mp-quien">¿Para quién pide la historia clínica?</label><select id="mp-quien"><option value="propio">Para mí (soy el paciente)</option><option value="menor">Para mi hijo(a) menor de edad</option><option value="familiar">Para un familiar vivo (con su autorización)</option><option value="fallecido">Para un familiar fallecido</option><option value="apoderado">Soy el apoderado(a) del paciente</option></select></div>
             <div class="campo ancho"><label for="mp-nombre">Su nombre completo (quien firma la solicitud)</label><input id="mp-nombre" type="text" autocomplete="name"></div>
             <div class="campo"><label for="mp-tipodoc">Tipo de documento</label><select id="mp-tipodoc"><option>C.C.</option><option>T.I.</option><option>C.E.</option><option>Pasaporte</option></select></div>
             <div class="campo"><label for="mp-numero">Número de documento</label><input id="mp-numero" type="text" inputmode="numeric"></div>
@@ -429,7 +429,7 @@
             <div class="campo completo"><label class="mp-op"><input type="checkbox" id="mp-electronico"> Autorizo que me envíen la copia por medios electrónicos (el envío es gratuito)</label></div>
             <div class="campo"><label for="mp-desde">Atención desde</label><input id="mp-desde" type="date"></div>
             <div class="campo"><label for="mp-hasta">Atención hasta</label><input id="mp-hasta" type="date"></div>
-            <div class="campo completo mp-aparte"><strong>Solo si el paciente no es usted</strong></div>
+            <div class="campo completo mp-aparte"><strong>Datos del paciente (cuando no es usted)</strong></div>
             <div class="campo ancho"><label for="mp-pac-nombre">Nombre del paciente</label><input id="mp-pac-nombre" type="text"></div>
             <div class="campo"><label for="mp-pac-doc">Documento del paciente</label><input id="mp-pac-doc" type="text"></div>
             <div class="campo"><label for="mp-parentesco">Su parentesco (ej.: madre, padre, hijo)</label><input id="mp-parentesco" type="text"></div>

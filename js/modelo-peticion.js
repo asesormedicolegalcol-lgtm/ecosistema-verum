@@ -92,14 +92,23 @@
         var calidad = '';
         var sujeto = 'mi historia clínica';
         var atendido = 'Fui atendido(a)';
+        var paciente = 'El paciente ' + pacNombre;
         if (quien === 'menor') {
             calidad = ', en calidad de ' + parentesco + ' de ' + pacNombre + ' (documento ' + pacDoc + ')';
             sujeto = 'la historia clínica de mi menor hijo(a) ' + pacNombre;
-            atendido = 'El paciente ' + pacNombre + ' fue atendido(a)';
+            atendido = paciente + ' fue atendido(a)';
+        } else if (quien === 'familiar') {
+            calidad = ', en calidad de ' + parentesco + ' de ' + pacNombre + ' (documento ' + pacDoc + '), quien autoriza esta solicitud';
+            sujeto = 'la historia clínica de ' + pacNombre;
+            atendido = paciente + ' fue atendido(a)';
         } else if (quien === 'fallecido') {
             calidad = ', en calidad de ' + parentesco + ' de ' + pacNombre + ' (documento ' + pacDoc + ')' + (fechaFallec ? ', fallecido(a) el ' + fechaFallec : ', fallecido(a)');
             sujeto = 'la historia clínica de ' + pacNombre;
-            atendido = 'El paciente ' + pacNombre + ' fue atendido(a)';
+            atendido = paciente + ' fue atendido(a)';
+        } else if (quien === 'apoderado') {
+            calidad = ', actuando como apoderado(a) de ' + pacNombre + ' (documento ' + pacDoc + '), según poder que anexo';
+            sujeto = 'la historia clínica de mi poderdante ' + pacNombre;
+            atendido = 'Mi poderdante ' + pacNombre + ' fue atendido(a)';
         }
 
         b.push({ t: 'p', x: nombre + ', identificado(a) con ' + tipoDoc + ' No. ' + numero + ', domiciliado(a) en ' + dir + calidad +
@@ -136,9 +145,17 @@
         b.push({ t: 'h', x: 'ANEXOS' });
         b.push({ t: 'li', x: 'Copia de mi documento de identidad.' });
         if (quien === 'menor') { b.push({ t: 'li', x: 'Copia del registro civil del menor, que acredita el parentesco.' }); }
+        if (quien === 'familiar') {
+            b.push({ t: 'li', x: 'Copia del documento de identidad del paciente.' });
+            b.push({ t: 'li', x: 'Autorización firmada por el paciente para que se me entregue su historia clínica.' });
+        }
         if (quien === 'fallecido') {
             b.push({ t: 'li', x: 'Copia del registro civil que acredita el parentesco.' });
             b.push({ t: 'li', x: 'Copia del registro de defunción.' });
+        }
+        if (quien === 'apoderado') {
+            b.push({ t: 'li', x: 'Poder otorgado por el paciente.' });
+            b.push({ t: 'li', x: 'Copia del documento de identidad del paciente.' });
         }
 
         b.push({ t: 'h', x: 'NOTIFICACIONES' });
@@ -175,6 +192,22 @@
         return out.join('\n');
     }
 
+
+    // Muestra solo los campos del paciente que hacen falta según a quién se pide la historia
+    function mostrarCampos() {
+        var q = $('mp-quien').value;
+        function dePadre(id, visible) {
+            var e = $(id);
+            if (e && e.parentNode && e.parentNode.style) { e.parentNode.style.display = visible ? '' : 'none'; }
+        }
+        var otro = q !== 'propio';
+        var tit = raiz.querySelector ? raiz.querySelector('.mp-aparte') : null;
+        if (tit && tit.style) { tit.style.display = otro ? '' : 'none'; }
+        dePadre('mp-pac-nombre', otro);
+        dePadre('mp-pac-doc', otro);
+        dePadre('mp-parentesco', q === 'menor' || q === 'familiar' || q === 'fallecido');
+        dePadre('mp-fallec', q === 'fallecido');
+    }
     function actualizar() {
         $('mp-vista').innerHTML = aHtml(construir());
     }
@@ -390,6 +423,8 @@
         el.addEventListener('input', actualizar);
         el.addEventListener('change', actualizar);
     });
+    $('mp-quien').addEventListener('change', mostrarCampos);
+    mostrarCampos();
     $('mp-todo').addEventListener('click', function () { marcarTodo(true); });
     $('mp-nada').addEventListener('click', function () { marcarTodo(false); });
     $('mp-imprimir').addEventListener('click', generarPdf);
