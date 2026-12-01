@@ -719,3 +719,14 @@ details.pregunta p{margin:10px 0 0;line-height:1.7;color:#3a4a63}
     .submenu{display:block;position:static;min-width:0;background:transparent;border:0;box-shadow:none;padding:0 0 6px 12px}
     .submenu a{padding:7px 12px!important}
 }
+
+/*---------------- Ilustraciones laterales en páginas de texto ----------------*/
+.figura-lateral{margin:0 0 22px}
+.figura-lateral img{width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(11,31,59,.12)}
+.pagina-texto .seccion-clara .contenedor::after{content:"";display:block;clear:both}
+@media (min-width:1000px){
+    .figura-lateral{float:right;width:min(380px,34%);margin:4px 0 24px 44px}
+}
+@media (max-width:999px){
+    .figura-lateral{max-width:420px;margin:0 auto 22px}
+}
