@@ -215,27 +215,6 @@
         }, 300);
     }
 
-    function descargar(nombre, tipo, contenido) {
-        var blob = new Blob(['﻿', contenido], { type: tipo });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = nombre;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    }
-
-    function copiar() {
-        var texto = aTexto(construir()) + '\n\n' + PIE;
-        var aviso = $('mp-aviso');
-        function listo(ok) { aviso.textContent = ok ? 'Texto copiado.' : 'No se pudo copiar: seleccione el texto de la vista previa.'; }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(texto).then(function () { listo(true); }, function () { listo(false); });
-        } else { listo(false); }
-    }
-
     function marcarTodo(valor) {
         var todos = raiz.querySelectorAll('.mp-g, .mp-i');
         for (var i = 0; i < todos.length; i++) { todos[i].checked = valor; }
@@ -269,9 +248,5 @@
     $('mp-todo').addEventListener('click', function () { marcarTodo(true); });
     $('mp-nada').addEventListener('click', function () { marcarTodo(false); });
     $('mp-imprimir').addEventListener('click', imprimir);
-    $('mp-word').addEventListener('click', function () {
-        descargar('solicitud-historia-clinica.doc', 'application/msword', documentoCompleto(aHtml(construir()), true));
-    });
-    $('mp-copiar').addEventListener('click', copiar);
     actualizar();
 })();
