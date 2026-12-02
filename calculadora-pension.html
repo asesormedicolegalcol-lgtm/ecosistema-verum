@@ -400,6 +400,7 @@
                 </select>
             </div>
             <div class="campo" id="cp-c-ibl"><label for="cp-ibl">IBL (ingreso base de liquidación), en pesos</label><input id="cp-ibl" inputmode="numeric" placeholder="Ej. 3.500.000"></div>
+            <div class="campo" id="cp-c-sexo"><label for="cp-sexo">Sexo (define las semanas mínimas)</label><select id="cp-sexo"><option value="hombre">Hombre</option><option value="mujer">Mujer</option></select></div>
             <div class="campo" id="cp-c-semanas"><label for="cp-semanas">Semanas cotizadas</label><input id="cp-semanas" inputmode="decimal" placeholder="Ej. 1.150"></div>
             <div class="campo" id="cp-c-pcl" hidden><label for="cp-pcl">Pérdida de capacidad laboral (%)</label><input id="cp-pcl" inputmode="decimal" placeholder="Ej. 58"></div>
             <div class="campo" id="cp-c-pension" hidden><label for="cp-pension">Pensión que recibía la persona fallecida</label><input id="cp-pension" inputmode="numeric" placeholder="Ej. 2.800.000"></div>
@@ -430,7 +431,7 @@
 
     <div class="seccion-titulo" style="margin-top:42px"><div class="linea-oro"></div><h2>Cómo se calcula</h2></div>
     <div class="rejilla rejilla-3">
-        <div class="tarjeta"><h3>Vejez</h3><p>Tasa de reemplazo r = 65,50 − 0,50 × s, donde s es el IBL dividido por el salario mínimo; entre 55 % y 80 %. Desde las 1.300 semanas, +1,5 puntos por cada 50 semanas adicionales, con un máximo de entre 80 % y 70,5 % según el ingreso (Ley 100, art. 34, con la Ley 797 de 2003).</p></div>
+        <div class="tarjeta"><h3>Vejez</h3><p>Tasa de reemplazo r = 65,50 − 0,50 × s, donde s es el IBL dividido por el salario mínimo; entre 55 % y 80 %. Desde las semanas mínimas (1.300 para hombres; para mujeres, 1.250 en 2026 y 25 menos cada año hasta 1.000), +1,5 puntos por cada 50 semanas adicionales, con un máximo de entre 80 % y 70,5 % según el ingreso (Ley 100, art. 34, con la Ley 797 de 2003).</p></div>
         <div class="tarjeta"><h3>Invalidez de origen común</h3><p>Con pérdida de capacidad de 50 % a menos de 66 %: 45 % del IBL + 1,5 % por cada 50 semanas después de las primeras 500. Con 66 % o más: 54 % + 2 % por cada 50 semanas después de las primeras 800. Tope de 75 % (art. 40).</p></div>
         <div class="tarjeta"><h3>Sobrevivientes</h3><p>Si murió una persona pensionada: 100 % de su pensión. Si murió una persona afiliada: 45 % del IBL + 2 % por cada 50 semanas después de las primeras 500, hasta 75 %. Entre cónyuge y compañero(a), el reparto es proporcional al tiempo de convivencia (arts. 47 y 48).</p></div>
     </div>

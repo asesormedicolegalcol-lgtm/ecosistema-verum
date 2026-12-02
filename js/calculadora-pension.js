@@ -11,16 +11,26 @@
 
   var SEMANAS_VEJEZ = 1300;
 
+  /* Semanas mínimas de vejez en Prima Media. Hombres: 1.300. Mujeres: sentencia C-197 de 2023 (efectos diferidos al 31-dic-2025): si el
+   * Congreso no adoptó otro régimen, 1.250 en 2026 y 25 menos cada año hasta 1.000 en 2036. No se verificó si el Congreso expidió otro
+   * régimen antes de 2026: verifique la norma vigente. */
+  function semanasMinimas(sexo, anio) {
+    if (sexo !== 'mujer' || anio <= 2025) { return SEMANAS_VEJEZ; }
+    if (anio === 2026) { return 1250; }
+    return Math.max(1000, 1250 - 25 * (anio - 2026));
+  }
+
   function redondear(n) { return Math.round(n * 100) / 100; }
 
   /* Pensión de vejez, Régimen de Prima Media: r = 65,50 − 0,50 s (s = IBL / SMMLV), entre 55 % y 80 %;
    * +1,5 puntos por cada 50 semanas adicionales a las mínimas, con un máximo entre 80 % y 70,5 % según el ingreso
    * (art. 34 Ley 100 con Ley 797 art. 10). Nunca inferior a 1 SMMLV si cumple las semanas. */
-  function vejez(ibl, semanas, smmlv) {
+  function vejez(ibl, semanas, smmlv, sexo, anio) {
+    var minimas = semanasMinimas(sexo || 'hombre', anio || 2026);
     var s = ibl / smmlv;
     var base = Math.max(55, Math.min(80, 65.5 - 0.5 * s));
-    var cumple = semanas >= SEMANAS_VEJEZ;
-    var adicionales = Math.max(semanas - SEMANAS_VEJEZ, 0);
+    var cumple = semanas >= minimas;
+    var adicionales = Math.max(semanas - minimas, 0);
     var tramos = Math.floor(adicionales / 50);
     var incremento = tramos * 1.5;
     var tope = Math.min(80, Math.max(70.5, 65.5 - 0.5 * s + 15));
@@ -28,7 +38,7 @@
     var mesada = ibl * tasa / 100;
     var piso = false;
     if (cumple && mesada < smmlv) { mesada = smmlv; piso = true; }
-    return { tipo: 'vejez', s: s, base: base, cumple: cumple, faltantes: Math.max(SEMANAS_VEJEZ - semanas, 0),
+    return { tipo: 'vejez', s: s, base: base, cumple: cumple, faltantes: Math.max(minimas - semanas, 0), minimas: minimas,
              tramos: tramos, incremento: incremento, tope: tope, tasa: tasa, mesada: mesada, piso: piso };
   }
 
@@ -76,7 +86,7 @@
     return { tipo: 'sobrevivientes', tasa: tasa, regla: regla, mesada: total, piso: piso, reparto: reparto };
   }
 
-  var API = { SMMLV: SMMLV, vejez: vejez, invalidez: invalidez, sobrevivientes: sobrevivientes, redondear: redondear };
+  var API = { SMMLV: SMMLV, semanasMinimas: semanasMinimas, vejez: vejez, invalidez: invalidez, sobrevivientes: sobrevivientes, redondear: redondear };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; }
   raiz.CalcPension = API;
@@ -106,7 +116,7 @@
   function mostrarCampos() {
     var tipo = $('cp-tipo').value;
     var visibles = {
-      'cp-c-ibl': tipo !== 'sobre-pensionado', 'cp-c-semanas': tipo !== 'sobre-pensionado',
+      'cp-c-ibl': tipo !== 'sobre-pensionado', 'cp-c-sexo': tipo === 'vejez', 'cp-c-semanas': tipo !== 'sobre-pensionado',
       'cp-c-pcl': tipo === 'invalidez', 'cp-c-pension': tipo === 'sobre-pensionado',
       'cp-c-conv': tipo.indexOf('sobre') === 0, 'cp-c-conv2': tipo.indexOf('sobre') === 0
     };
@@ -132,14 +142,16 @@
         var ibl = p('cp-ibl'), sem = p('cp-semanas');
         if (!(ibl > 0)) { throw new Error('Escribe el IBL (ingreso base de liquidación).'); }
         if (!(sem >= 0)) { throw new Error('Escribe las semanas cotizadas.'); }
-        r = vejez(ibl, sem, smmlv);
+        r = vejez(ibl, sem, smmlv, $('cp-sexo').value, Number($('cp-anio').value));
+        filas.push(fila('Semanas mínimas exigidas (' + ($('cp-sexo').value === 'mujer' ? 'mujer' : 'hombre') + ', ' + $('cp-anio').value + ')', String(r.minimas)));
         filas.push(fila('IBL sobre el salario mínimo (s)', redondear(r.s).toString().replace('.', ',') + (redondear(r.s) === 1 ? ' salario mínimo' : ' salarios mínimos')));
         filas.push(fila('Tasa de reemplazo base (65,50 − 0,50 × s)', pct(r.base)));
         if (r.tramos > 0) { filas.push(fila('Incremento por semanas adicionales', r.tramos + ' tramo(s) de 50 semanas × 1,5 = +' + pct(r.incremento))); }
         filas.push(fila('Máximo permitido para ese ingreso', pct(r.tope)));
         filas.push(fila('Tasa de reemplazo final', pct(r.tasa)));
         filas.push(fila('Mesada estimada', pesos.format(r.mesada) + (r.piso ? ' (piso de 1 salario mínimo)' : '')));
-        if (!r.cumple) { notas.push('Con ' + sem + ' semanas aún no alcanza las ' + SEMANAS_VEJEZ + ' mínimas (faltan ' + r.faltantes + '): el resultado es solo referencial.'); }
+        if (!r.cumple) { notas.push('Con ' + sem + ' semanas aún no alcanza las ' + r.minimas + ' mínimas (faltan ' + r.faltantes + '): el resultado es solo referencial.'); }
+        if ($('cp-sexo').value === 'mujer') { notas.push('Para las mujeres, las semanas mínimas bajan desde 2026 (sentencia C-197 de 2023) y las adicionales para subir la tasa se cuentan desde ese mínimo. Verifique si el Congreso expidió otro régimen. La rebaja de 50 semanas por hijo es de la Ley 2381 de 2024, aún no vigente.'); }
       } else if (tipo === 'invalidez') {
         var ibl2 = p('cp-ibl'), sem2 = p('cp-semanas'), pcl = p('cp-pcl');
         if (!(ibl2 > 0)) { throw new Error('Escribe el IBL (ingreso base de liquidación).'); }
