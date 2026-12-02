@@ -133,7 +133,7 @@
         if (!(ibl > 0)) { throw new Error('Escribe el IBL (ingreso base de liquidación).'); }
         if (!(sem >= 0)) { throw new Error('Escribe las semanas cotizadas.'); }
         r = vejez(ibl, sem, smmlv);
-        filas.push(fila('IBL sobre el salario mínimo (s)', redondear(r.s).toString().replace('.', ',') + ' salarios mínimos'));
+        filas.push(fila('IBL sobre el salario mínimo (s)', redondear(r.s).toString().replace('.', ',') + (redondear(r.s) === 1 ? ' salario mínimo' : ' salarios mínimos')));
         filas.push(fila('Tasa de reemplazo base (65,50 − 0,50 × s)', pct(r.base)));
         if (r.tramos > 0) { filas.push(fila('Incremento por semanas adicionales', r.tramos + ' tramo(s) de 50 semanas × 1,5 = +' + pct(r.incremento))); }
         filas.push(fila('Máximo permitido para ese ingreso', pct(r.tope)));
