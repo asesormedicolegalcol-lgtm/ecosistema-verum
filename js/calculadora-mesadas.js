@@ -132,7 +132,7 @@
       }
       html += '</table>' + notas.map(function (n) { return '<p class="cp-nota">' + esc(n) + '</p>'; }).join('') +
         '<details><summary>Ver mes a mes (' + r.filas.length + ' meses)</summary><div style="overflow-x:auto"><table class="cp-tabla"><tr><td><strong>Año</strong></td><td><strong>Mes</strong></td><td><strong>N.º mesadas</strong></td><td><strong>Valor causado</strong></td><td><strong>Valor indexado</strong></td></tr>' + filasHtml + '</table></div></details>' +
-        '<p class="vista-pie">Cálculo orientativo. No verifica el derecho a la pensión, la fecha de causación, la prescripción de mesadas ni si procede la mesada adicional de diciembre. No reemplaza la liquidación de la entidad ni la asesoría de un profesional.</p>' +
+        '<p class="vista-pie">Cálculo orientativo. No verifica el derecho a la pensión, la fecha de causación, la prescripción de mesadas ni si procede la mesada adicional de diciembre. No reemplaza la liquidación de la entidad ni la asesoría de un profesional. Es solo una referencia: la responsabilidad por el resultado y por su uso es del usuario final.</p>' +
         '<div class="generador-acciones"><a class="boton boton-oro" target="_blank" rel="noopener" href="https://wa.me/573202413579?text=Hola%2C%20us%C3%A9%20la%20calculadora%20de%20mesadas%20pensionales%20y%20quiero%20que%20revisen%20mi%20caso">Que revisen mi caso por WhatsApp</a></div>';
       salida.innerHTML = html; salida.hidden = false;
       salida.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

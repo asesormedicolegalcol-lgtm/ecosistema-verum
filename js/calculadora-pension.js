@@ -167,7 +167,7 @@
       }
       salida.innerHTML = '<h3>Resultado estimado</h3><table class="cp-tabla">' + filas.join('') + '</table>' +
         notas.map(function (n) { return '<p class="cp-nota">' + esc(n) + '</p>'; }).join('') +
-        '<p class="vista-pie">Cálculo orientativo con las fórmulas de la Ley 100 de 1993 (Ley 797 de 2003). No verifica requisitos del derecho ni reemplaza la liquidación de la entidad ni la asesoría de un profesional.</p>' +
+        '<p class="vista-pie">Cálculo orientativo con las fórmulas de la Ley 100 de 1993 (Ley 797 de 2003). No verifica requisitos del derecho ni reemplaza la liquidación de la entidad ni la asesoría de un profesional. Es solo una referencia: la responsabilidad por el resultado y por su uso es del usuario final.</p>' +
         '<div class="generador-acciones"><a class="boton boton-oro" target="_blank" rel="noopener" href="https://wa.me/573202413579?text=Hola%2C%20us%C3%A9%20la%20calculadora%20de%20pensi%C3%B3n%20y%20quiero%20que%20revisen%20mi%20caso">Que revisen mi caso por WhatsApp</a></div>';
       salida.hidden = false;
       salida.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
