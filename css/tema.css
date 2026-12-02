@@ -822,3 +822,4 @@ blockquote.modelo p:last-child{margin-bottom:0}
 }
 .pagina-texto .seccion-clara .contenedor p a:not(.boton):visited,
 .pagina-texto .seccion-clara .contenedor li a:not(.boton):visited{color:#4a3c93}
+.cp-tabla{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:.93rem}.cp-tabla td{padding:7px 10px;border-bottom:1px solid #e3d8b8;vertical-align:top}.cp-tabla td:first-child{width:48%;color:#3b4b66}.cp-nota{margin:0 0 10px;padding:8px 12px;background:#fff6e0;border-left:3px solid var(--oro);font-size:.88rem}.generador [hidden]{display:none!important}
