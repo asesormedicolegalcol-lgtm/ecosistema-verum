@@ -27,7 +27,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ecosistemaverum.com/"},{"@type":"ListItem","position":2,"name":"Calculadora de intereses moratorios","item":"https://ecosistemaverum.com/calculadora-intereses-moratorios.html"}]}</script>
 <script src="js/datos-mesadas.js" defer></script>
 <script src="js/calc-comun.js" defer></script>
-<script src="js/calculadora-intereses.js" defer></script>
+<script src="js/calculadora-intereses.js" defer></script><script src="js/abonos-ui.js" defer></script>
 <style>.seccion-titulo{text-align:left!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.seccion-titulo .linea-oro{margin-left:0!important;margin-right:0!important}</style>
 </head>
 <body class="pagina-texto pagina-calculadora">
@@ -397,7 +397,7 @@
             <div class="campo"><label for="ci-ini">Fecha desde la que corren los intereses</label><input id="ci-ini" type="date"></div>
             <div class="campo"><label for="ci-fin">Fecha de corte</label><input id="ci-fin" type="date"></div>
             <div class="campo" id="ci-c-ea" hidden><label for="ci-ea">Tasa efectiva anual pactada (%)</label><input id="ci-ea" inputmode="decimal" placeholder="Ej. 24"></div>
-            <div class="campo completo"><label for="ci-abonos">Abonos (opcional): uno por línea, «AAAA-MM-DD valor»</label><textarea id="ci-abonos" rows="3" placeholder="2025-06-30 4000000"></textarea></div>
+            <div class="campo completo"><label for="ci-abonos">Abonos (opcional): agregue uno por cada pago</label><textarea id="ci-abonos" rows="3" placeholder="2025-06-30 4000000"></textarea></div>
         </div>
         <div class="generador-acciones">
             <button type="button" id="ci-calcular" class="boton boton-oro">Calcular</button>

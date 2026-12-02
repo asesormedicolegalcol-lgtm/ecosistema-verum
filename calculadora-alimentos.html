@@ -28,7 +28,7 @@
 <script src="js/datos-laboral.js" defer></script>
 <script src="js/datos-mesadas.js" defer></script>
 <script src="js/calc-comun.js" defer></script>
-<script src="js/calculadora-alimentos.js" defer></script>
+<script src="js/calculadora-alimentos.js" defer></script><script src="js/abonos-ui.js" defer></script>
 <style>.seccion-titulo{text-align:left!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.seccion-titulo .linea-oro{margin-left:0!important;margin-right:0!important}</style>
 </head>
 <body class="pagina-texto pagina-calculadora">
@@ -398,7 +398,7 @@
             <div class="campo"><label for="ca-corte">Fecha de corte</label><input id="ca-corte" type="date"></div>
             <div class="campo"><label for="ca-extras">¿Incluye cuota adicional en junio y diciembre?</label><select id="ca-extras"><option value="no">No</option><option value="si">Sí</option></select></div>
             <div class="campo"><label for="ca-mora">¿Calcular mora (0,5 % mensual)?</label><select id="ca-mora"><option value="no">No</option><option value="si">Sí</option></select></div>
-            <div class="campo completo"><label for="ca-abonos">Abonos recibidos (opcional): uno por línea, «AAAA-MM-DD valor»</label><textarea id="ca-abonos" rows="3" placeholder="2025-06-10 500000"></textarea></div>
+            <div class="campo completo"><label for="ca-abonos">Abonos recibidos (opcional): agregue uno por cada pago</label><textarea id="ca-abonos" rows="3" placeholder="2025-06-10 500000"></textarea></div>
         </div>
         <div class="generador-acciones">
             <button type="button" id="ca-calcular" class="boton boton-oro">Calcular</button>
