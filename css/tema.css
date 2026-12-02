@@ -833,3 +833,5 @@ blockquote.modelo p:last-child{margin-bottom:0}
 .pagina-calculadora .generador .campo{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.pagina-calculadora .generador .campo input,.pagina-calculadora .generador .campo select{width:100%;box-sizing:border-box;text-overflow:ellipsis}.pagina-calculadora .generador label{min-height:2.4em;display:flex;align-items:flex-end;line-height:1.2}
 .pagina-calculadora .generador .campo input,.pagina-calculadora .generador .campo select{height:42px}
 .pdf-texto .rejilla{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.pdf-texto .tarjeta{padding:16px 18px}.pdf-texto .tarjeta h3{font-size:1.02rem}.pdf-texto .tarjeta p{font-size:.92rem}
+
+.pdf-bloque-ancho{grid-template-columns:minmax(0,1fr) minmax(0,750px)}@media (max-width:1100px){.pdf-bloque-ancho{grid-template-columns:1fr}}
