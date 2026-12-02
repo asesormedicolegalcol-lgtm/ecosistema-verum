@@ -74,6 +74,18 @@
 
   /* ---------------------------------------------------------------- interfaz */
   if (typeof document === 'undefined') { return; }
+
+  /* Solo demostrativa: sin copiar, arrastrar ni imprimir desde el sitio (la impresión también se anula con CSS). */
+  if (typeof document !== 'undefined') {
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (e.target && e.target.closest && e.target.closest('.generador-vista, .muestra-pdf')) { e.preventDefault(); }
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'p') { e.preventDefault(); }
+    });
+  }
   var pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   function $(id) { return document.getElementById(id); }
