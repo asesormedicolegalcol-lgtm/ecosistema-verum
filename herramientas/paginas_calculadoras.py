@@ -6,6 +6,10 @@ def campo(i, etiqueta, ctrl, extra=""):
     return f'<div class="campo"{extra}><label for="{i}">{etiqueta}</label>{ctrl}</div>'
 
 
+def campo_completo(i, etiqueta, ctrl):
+    return f'<div class="campo completo"><label for="{i}">{etiqueta}</label>{ctrl}</div>'
+
+
 def entrada(i, ph="", tipo="", modo=""):
     return (f'<input id="{i}"' + (f' type="{tipo}"' if tipo else "") + (f' inputmode="{modo}"' if modo else "")
             + (f' placeholder="{ph}"' if ph else "") + ">")
@@ -29,7 +33,7 @@ PAGINAS = [
         intro=("Cuente los días de las causales del art. 317 que se miden por términos (numerales 4, 5 y 6) y conozca la fecha en que vence. Las demás causales (pena cumplida, preclusión, absolución, principio de oportunidad o acuerdo) no dependen de días. El cálculo se hace en su navegador: "
                "ningún dato sale de su equipo."),
         campos=[
-            campo("cl-causal", "¿Qué término quiere contar? (causales del art. 317 que se miden en días)", seleccion("cl-causal", [
+            campo_completo("cl-causal", "¿Qué término quiere contar? (causales del art. 317 que se miden en días)", seleccion("cl-causal", [
                 ("imputacion", "Imputación a escrito de acusación: 60 días"),
                 ("acusacion", "Escrito de acusación a inicio del juicio: 120 días"),
                 ("juicio", "Inicio del juicio a lectura de fallo: 150 días")])),
