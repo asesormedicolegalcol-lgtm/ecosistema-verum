@@ -37,5 +37,5 @@
     agregar.addEventListener('click', fila);
     sincronizar();
   }
-  document.addEventListener('DOMContentLoaded', function () { crear('ca-abonos'); crear('ci-abonos'); });
+  document.addEventListener('DOMContentLoaded', function () { crear('ca-abonos'); crear('ci-abonos'); crear('ph-abonos'); });
 })();

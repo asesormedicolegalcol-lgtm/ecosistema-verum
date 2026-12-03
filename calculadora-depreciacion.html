@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de depreciación en línea recta de un bien</title>
+<meta name="description" content="Calcule gratis la depreciación en línea recta de un bien: depreciación mensual y anual, acumulada y valor en libros, con valor residual. Referencia contable, no avalúo comercial.">
+<link rel="canonical" href="https://ecosistemaverum.com/calculadora-depreciacion.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ecosistema Verum">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Calculadora de depreciación en línea recta de un bien">
+<meta property="og:description" content="Calcule gratis la depreciación en línea recta de un bien: depreciación mensual y anual, acumulada y valor en libros, con valor residual. Referencia contable, no avalúo comercial.">
+<meta property="og:url" content="https://ecosistemaverum.com/calculadora-depreciacion.html">
+<meta property="og:image" content="https://ecosistemaverum.com/img/og-ecosistema-verum.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/tema.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de depreciación en línea recta","url":"https://ecosistemaverum.com/calculadora-depreciacion.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"es-CO","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"},"description":"Calcule gratis la depreciación en línea recta de un bien: depreciación mensual y anual, acumulada y valor en libros, con valor residual. Referencia contable, no avalúo comercial.","publisher":{"@id":"https://ecosistemaverum.com/#organizacion"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es la depreciación en línea recta?","acceptedAnswer":{"@type":"Answer","text":"Es repartir el costo del bien, menos su valor residual, en partes iguales durante su vida útil."}},{"@type":"Question","name":"¿Sirve como avalúo del bien?","acceptedAnswer":{"@type":"Answer","text":"No. El valor en libros es un dato contable; el valor comercial depende del mercado y del estado del bien. Para un avalúo se necesita un perito."}},{"@type":"Question","name":"¿Qué tasa de depreciación se acepta para el impuesto de renta?","acceptedAnswer":{"@type":"Answer","text":"La que corresponda según la técnica contable, sin exceder las tasas máximas que determine el Gobierno; el art. 137 del Estatuto Tributario trae tasas por defecto si no hay reglamento. Verifique la norma vigente."}},{"@type":"Question","name":"¿Esto es asesoría jurídica o contable?","acceptedAnswer":{"@type":"Answer","text":"No. Es una referencia. Para revisar su caso, escriba por WhatsApp con los documentos."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ecosistemaverum.com/"},{"@type":"ListItem","position":2,"name":"Calculadoras","item":"https://ecosistemaverum.com/calculadoras.html"},{"@type":"ListItem","position":3,"name":"Calculadora de depreciación en línea recta","item":"https://ecosistemaverum.com/calculadora-depreciacion.html"}]}</script>
+<script src="js/calc-comun.js" defer></script>
+<script src="js/calculadora-depreciacion.js" defer></script>
+<style>.seccion-titulo{text-align:left!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.seccion-titulo .linea-oro{margin-left:0!important;margin-right:0!important}</style>
+</head>
+<body class="pagina-texto pagina-calculadora">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<defs>
+
+<!-- Carpeta / expediente -->
+<symbol id="i-carpeta" viewBox="0 0 24 24">
+  <path d="M3 6.5c0-.83.67-1.5 1.5-1.5H10l2 2h7.5c.83 0 1.5.67 1.5 1.5v9c0 .83-.67 1.5-1.5 1.5h-15C3.67 19 3 18.33 3 17.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Documento / PDF -->
+<symbol id="i-documento" viewBox="0 0 24 24">
+  <path d="M7 3.5h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M14 3.5v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="9" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="9" y1="16.5" x2="15" y2="16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+
+<!-- Reloj / cronología -->
+<symbol id="i-reloj" viewBox="0 0 24 24">
+  <circle cx="12" cy="12.5" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12 8v5l3.4 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="9.5" y1="2.5" x2="14.5" y2="2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+
+<!-- IA / red neuronal -->
+<symbol id="i-ia" viewBox="0 0 24 24">
+  <circle cx="6" cy="7" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="6" cy="17" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="18" cy="12" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="12" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="7.7" y1="8.1" x2="10.2" y2="10.4" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="7.7" y1="15.9" x2="10.2" y2="13.6" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="14.3" y1="12" x2="16.1" y2="12" stroke="currentColor" stroke-width="1.4"/>
+</symbol>
+
+<!-- Contradictor / Abogado del Diablo -->
+<symbol id="i-contradictor" viewBox="0 0 24 24">
+  <path d="M7 4.5 4 12l3 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 4.5 20 12l-3 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="10.5" y1="12" x2="13.5" y2="12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</symbol>
+
+<!-- Balanza / justicia -->
+<symbol id="i-balanza" viewBox="0 0 24 24">
+  <line x1="12" y1="3.5" x2="12" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="5" y1="7" x2="19" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M5 7 2.3 12.2a2.9 2.9 0 0 0 5.4 0L5 7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M19 7 16.3 12.2a2.9 2.9 0 0 0 5.4 0L19 7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="8.5" y1="20.5" x2="15.5" y2="20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+
+<!-- Micrófono -->
+<symbol id="i-microfono" viewBox="0 0 24 24">
+  <rect x="9.3" y="3" width="5.4" height="10" rx="2.7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M6 11v1a6 6 0 0 0 12 0v-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="12" y1="18" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="8.5" y1="21" x2="15.5" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+
+<!-- Campana / alertas -->
+<symbol id="i-campana" viewBox="0 0 24 24">
+  <path d="M6 16v-4.5a6 6 0 0 1 12 0V16l1.6 2.2H4.4L6 16Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+
+<!-- Calendario -->
+<symbol id="i-calendario" viewBox="0 0 24 24">
+  <rect x="4" y="5.5" width="16" height="14.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="4" y1="9.7" x2="20" y2="9.7" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="8" y1="3.3" x2="8" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="16" y1="3.3" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="8" y1="13.5" x2="8" y2="13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="12" y1="13.5" x2="12" y2="13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="16" y1="13.5" x2="16" y2="13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="8" y1="16.7" x2="8" y2="16.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="12" y1="16.7" x2="12" y2="16.7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</symbol>
+
+<!-- Moneda / cobros -->
+<symbol id="i-moneda" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M14.3 9.3a2.7 2.7 0 0 0-2.3-1.1c-1.7 0-3 1.3-3 3.8s1.3 3.8 3 3.8c1 0 1.8-.4 2.3-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="8" y1="10.3" x2="12.5" y2="10.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="8" y1="13.2" x2="12.5" y2="13.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+</symbol>
+
+<!-- Nota / minuta -->
+<symbol id="i-nota" viewBox="0 0 24 24">
+  <path d="M6 4.5h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M9.5 14.8 15.3 9l1.7 1.7-5.8 5.8H9.5v-1.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Enlace / Red de Socios -->
+<symbol id="i-enlace" viewBox="0 0 24 24">
+  <circle cx="8.5" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="15.5" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+</symbol>
+
+<!-- Biblioteca / libros -->
+<symbol id="i-biblioteca" viewBox="0 0 24 24">
+  <line x1="4" y1="20" x2="20" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="5" y="6" width="3.4" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="9.4" y="4" width="3.4" height="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="13.8" y="8" width="3.4" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M18.2 20 17 8.3l3.3-.5 1.2 11.7-3.3.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Disco / respaldo -->
+<symbol id="i-disco" viewBox="0 0 24 24">
+  <path d="M5 4h11l3 3v13H5V4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="8" y="4" width="7" height="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="7.5" y="13.5" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+</symbol>
+
+<!-- Usuarios -->
+<symbol id="i-usuarios" viewBox="0 0 24 24">
+  <circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M3.5 19c.6-3.4 2.9-5.2 5.5-5.2s4.9 1.8 5.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="16.3" cy="9.3" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M15 14.3c2.1.2 3.9 1.7 4.4 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+
+<!-- Lupa / buscar -->
+<symbol id="i-lupa" viewBox="0 0 24 24">
+  <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</symbol>
+
+<!-- Sincronizar -->
+<symbol id="i-sincronizar" viewBox="0 0 24 24">
+  <path d="M5 11a7 7 0 0 1 12.2-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M17.3 3.7v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 13a7 7 0 0 1-12.2 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6.7 20.3v-3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Notificación push -->
+<symbol id="i-push" viewBox="0 0 24 24">
+  <rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="10" y1="18.3" x2="14" y2="18.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="17" cy="6.5" r="2.6" fill="var(--fondo-icono, #faf1d9)" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="17" y1="5.3" x2="17" y2="6.9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+  <line x1="17" y1="7.7" x2="17" y2="7.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+</symbol>
+
+<!-- Calculadora -->
+<symbol id="i-calculadora" viewBox="0 0 24 24">
+  <rect x="5.5" y="3" width="13" height="18" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="7.7" y="5.3" width="8.6" height="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="8.3" y1="12.3" x2="8.3" y2="12.3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="12" y1="12.3" x2="12" y2="12.3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="15.7" y1="12.3" x2="15.7" y2="12.3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="8.3" y1="15.7" x2="8.3" y2="15.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="12" y1="15.7" x2="12" y2="15.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="15.7" y1="15.7" x2="15.7" y2="15.7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="8.3" y1="19" x2="8.3" y2="19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="12" y1="19" x2="12" y2="19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="15.7" y1="19" x2="15.7" y2="19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+</symbol>
+
+<!-- Video / soporte audiovisual -->
+<symbol id="i-video" viewBox="0 0 24 24">
+  <rect x="3" y="6" width="13" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M16 10.3 21 7.5v9L16 13.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Descarga -->
+<symbol id="i-descarga" viewBox="0 0 24 24">
+  <path d="M12 3.5v11.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M7.5 11 12 15.5 16.5 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="5" y1="20" x2="19" y2="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</symbol>
+
+<!-- Candado con llave / confidencialidad -->
+<symbol id="i-confidencial" viewBox="0 0 24 24">
+  <rect x="5.5" y="11" width="13" height="9.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M8 11V7.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="12" cy="15.2" r="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <line x1="12" y1="16.6" x2="12" y2="18.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+</symbol>
+
+<!-- Libro cerrado -->
+<symbol id="i-libro" viewBox="0 0 24 24">
+  <path d="M4 5.3c2.4-1.1 5.4-1.1 8 0v14c-2.6-1.1-5.6-1.1-8 0v-14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M20 5.3c-2.4-1.1-5.4-1.1-8 0v14c2.6-1.1 5.6-1.1 8 0v-14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Birrete / docencia -->
+<symbol id="i-docencia" viewBox="0 0 24 24">
+  <path d="M12 5 2.5 9.3 12 13.6l9.5-4.3L12 5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M6.5 11.4v4.4c0 1.6 2.5 2.9 5.5 2.9s5.5-1.3 5.5-2.9v-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="21.5" y1="9.3" x2="21.5" y2="15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+
+<!-- Microscopio / ciencias forenses -->
+<symbol id="i-microscopio" viewBox="0 0 24 24">
+  <line x1="6" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M11 21c-3-.3-4.7-2-4.7-4.6 0-3 2.6-4.7 5-6.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10.6 8.3 15 3.5l2 1.9-4.2 4.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="9.7" cy="16.3" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="4.5" y1="12.5" x2="8" y2="15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+</symbol>
+
+<!-- Estetoscopio / clínica -->
+<symbol id="i-estetoscopio" viewBox="0 0 24 24">
+  <path d="M7 3.5v6.3a5 5 0 0 0 10 0V3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="7" y1="3.5" x2="9" y2="3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="15" y1="3.5" x2="17" y2="3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 14.8v2.7a4 4 0 0 0 8 0v-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="20" cy="16" r="1.7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+</symbol>
+
+<!-- Correo -->
+<symbol id="i-correo" viewBox="0 0 24 24">
+  <rect x="3.5" y="5.5" width="17" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M4.2 6.3 12 12.3l7.8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Chat / mensaje -->
+<symbol id="i-chat" viewBox="0 0 24 24">
+  <path d="M4 5.5h16v10.5H9l-4 3.6v-3.6H4V5.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="7.5" y1="9.3" x2="16.5" y2="9.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="7.5" y1="12.3" x2="13.5" y2="12.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+</symbol>
+
+<!-- Cámara / foto -->
+<symbol id="i-camara" viewBox="0 0 24 24">
+  <path d="M4 8h3.2l1.3-2h7l1.3 2H20v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="12" cy="13.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+</symbol>
+
+<!-- Corazón / signos vitales -->
+<symbol id="i-vitales" viewBox="0 0 24 24">
+  <path d="M12 19.5C6 15.6 3 12.4 3 8.8 3 6.2 5 4.3 7.5 4.3c1.7 0 3.2 1 4.5 2.6 1.3-1.6 2.8-2.6 4.5-2.6C19 4.3 21 6.2 21 8.8c0 3.6-3 6.8-9 10.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M5.5 11h2.7l1.4-2.6 1.8 4.6 1.3-2h5.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+</symbol>
+
+<!-- Escudo con marca / plan de manejo, seguridad jurídica -->
+<symbol id="i-escudo" viewBox="0 0 24 24">
+  <path d="M12 3 19.5 6v6c0 5-3.3 8-7.5 9-4.2-1-7.5-4-7.5-9V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M8.7 12 11 14.3l4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+
+<!-- Ajustes / configuración -->
+<symbol id="i-ajustes" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M12 3.5v2.3M12 18.2v2.3M20.5 12h-2.3M5.8 12H3.5M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6M17.8 17.8l-1.6-1.6M7.8 7.8 6.2 6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+
+<!-- Portapapeles / historia clínica -->
+<symbol id="i-portapapeles" viewBox="0 0 24 24">
+  <rect x="5.5" y="4.5" width="13" height="16.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="9" y="3" width="6" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="8.3" y1="11" x2="15.7" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="8.3" y1="14.2" x2="15.7" y2="14.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="8.3" y1="17.4" x2="12.5" y2="17.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+</symbol>
+
+<!-- Alerta -->
+<symbol id="i-alerta" viewBox="0 0 24 24">
+  <path d="M12 3.5 21.5 20h-19L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="12" y1="10" x2="12" y2="14.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="12" y1="17.1" x2="12" y2="17.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+</symbol>
+
+</defs>
+</svg>
+
+
+<header class="cabecera">
+<div class="contenedor cabecera-fila">
+    <a href="index.html" class="marca">
+        <img src="img/logo-verumia.png" alt="Ecosistema Verum">
+        <span class="marca-texto">
+            <strong>Ecosistema Verum</strong>
+            <span>EDM Legal Especializados</span>
+        </span>
+    </a>
+    <button class="nav-boton" onclick="document.getElementById('nav').classList.toggle('abierto')" aria-label="Menú">☰</button>
+    <nav class="nav" id="nav" aria-label="Menú principal">
+        <a href="index.html">Inicio</a>
+        <div class="nav-grupo">
+            <a href="servicios-juridicos.html" class="nav-principal activo">Servicios <span class="caret" aria-hidden="true">▾</span></a>
+            <div class="submenu">
+                <span class="sub-etiqueta">Jurídico</span>
+                <a href="servicios-juridicos.html">Todos los servicios jurídicos</a>
+                <a href="negligencia-medica.html">Abogado en negligencia médica</a>
+                <a href="abogado-derecho-medico.html">Abogado en derecho médico</a>
+                <a href="medico-y-abogado-colombia.html">Médico y abogado en Colombia</a>
+                <a href="abogado-derecho-medico-cucuta.html">Abogado de derecho médico en Cúcuta</a>
+                <span class="sub-etiqueta">Pericial</span>
+                <a href="perito-medico.html">Perito médico</a>
+                <a href="dictamen-pericial-medico-legal.html">Dictamen pericial médico-legal</a>
+                <a href="calificacion-perdida-capacidad-laboral-pcl.html">Calificación de PCL</a>
+                <a href="contradiccion-dictamen-pericial.html">Contradicción de dictamen</a>
+                <span class="sub-etiqueta">Salud</span>
+                <a href="servicios-salud.html">Servicios en salud</a>
+            </div>
+        </div>
+        <div class="nav-grupo">
+            <a href="index.html#aplicaciones" class="nav-principal">Aplicaciones <span class="caret" aria-hidden="true">▾</span></a>
+            <div class="submenu">
+                <span class="sub-etiqueta">Software</span>
+                <a href="verumia.html">VerumIA · Windows</a>
+                <a href="lex-verum-pro.html">Lex Verum Pro · Android</a>
+                <a href="verum-health.html">Verum Health · historia clínica</a>
+                <a href="verum-status.html">Verum Status · vigilancia judicial</a>
+                <span class="sub-etiqueta">Herramientas gratuitas</span>
+                <a href="calculadoras.html"><strong>Todas las calculadoras</strong></a>
+                <a href="calculadora-pension.html">Calculadora de pensión</a>
+                <a href="calculadora-mesadas-pensionales-atrasadas.html">Calculadora de mesadas atrasadas</a>
+                <a href="calculadora-liquidacion-laboral.html">Calculadora de liquidación laboral</a>
+                <a href="calculadora-alimentos.html">Calculadora de alimentos atrasados</a>
+                <a href="calculadora-intereses-moratorios.html">Calculadora de intereses moratorios</a>
+            </div>
+        </div>
+        <div class="nav-grupo">
+            <a href="guia-como-demandar-por-negligencia-medica.html" class="nav-principal">Guías <span class="caret" aria-hidden="true">▾</span></a>
+            <div class="submenu">
+                <span class="sub-etiqueta">Reclamar o defenderse</span>
+                <a href="guia-como-demandar-por-negligencia-medica.html">Cómo demandar por negligencia médica</a>
+                <a href="guia-plazos-para-reclamar-por-responsabilidad-medica.html">Plazos para reclamar</a>
+                <a href="guia-reparacion-directa-responsabilidad-medica-del-estado.html">Responsabilidad del Estado (reparación directa)</a>
+                <a href="guia-conciliacion-previa-responsabilidad-medica.html">Conciliación previa en responsabilidad médica</a>
+                <a href="guia-defensa-del-medico-y-de-la-institucion.html">Defensa del médico y de la institución</a>
+                <span class="sub-etiqueta">Historia clínica y trámites del paciente</span>
+                <a href="guia-historia-clinica-como-prueba-negligencia-medica.html">La historia clínica como prueba</a>
+                <a href="guia-derecho-de-peticion-historia-clinica.html">Cómo pedir la historia clínica</a>
+                <a href="guia-consentimiento-informado-negligencia-medica.html">Consentimiento informado</a>
+                <a href="guia-queja-tribunal-de-etica-medica.html">Queja ante el Tribunal de Ética Médica</a>
+                <a href="guia-tutela-por-servicios-de-salud.html">Tutela por servicios de salud</a>
+                <a href="guia-como-preparar-la-primera-consulta-negligencia-medica.html">Primera consulta por una posible negligencia</a>
+                <span class="sub-etiqueta">Prueba pericial y PCL</span>
+                <a href="guia-dictamen-pericial-medico-que-debe-contener.html">Qué es un dictamen pericial</a>
+                <a href="guia-perito-medico-cuando-se-necesita-y-como-elegirlo.html">Cuándo necesita un perito médico</a>
+                <a href="guia-dictamen-pericial-decretado-por-el-juez.html">Dictamen pericial decretado por el juez</a>
+                <a href="guia-como-contradecir-un-dictamen-pericial.html">Cómo contradecir un dictamen</a>
+                <a href="guia-como-controvertir-calificacion-perdida-capacidad-laboral.html">Cómo controvertir la calificación de PCL</a>
+                <span class="sub-etiqueta">Pensiones</span>
+                <a href="guia-tipos-de-pension-en-colombia.html">Tipos de pensión en Colombia</a>
+            </div>
+        </div>
+        <a href="libro.html">La Ingeniería de la Verdad</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="soporte.html" class="cta-nav">Contacto</a>
+    </nav>
+</div>
+<section class="portada">
+<div class="contenedor">
+    <span class="portada-etiqueta">Herramienta gratuita · Contabilidad e inventarios · Estatuto Tributario arts. 134 a 137</span>
+    <h1>Calculadora de <em>depreciación</em> en línea recta</h1>
+    <p>Reparta el costo de un bien en partes iguales sobre su vida útil y conozca su valor en libros a una fecha. El cálculo se hace en su navegador: ningún dato sale de su equipo.</p>
+</div>
+</section>
+
+<section class="seccion seccion-clara">
+<div class="contenedor">
+
+    <p class="cp-nota"><strong>Referencia, no un dictamen.</strong> Esta calculadora entrega una referencia. La responsabilidad por la exactitud del resultado para su caso concreto y por el uso que se haga de él es del usuario final: verifique los datos, las normas y las tasas vigentes y, de ser necesario, consulte a un profesional.</p>
+
+    <div id="calculadora-dp" class="generador">
+        <div class="generador-form">
+            <div class="campo"><label for="dp-valor">Valor de adquisición, en pesos</label><input id="dp-valor" inputmode="numeric" placeholder="Ej. 10.000.000"></div>
+            <div class="campo"><label for="dp-residual">Valor residual al final de la vida útil, en pesos (opcional)</label><input id="dp-residual" inputmode="numeric" placeholder="Ej. 1.000.000"></div>
+            <div class="campo"><label for="dp-tipo">Tipo de bien (rellena la vida útil con la tasa fiscal por defecto)</label><select id="dp-tipo"><option value="">Otro: escribo la vida útil</option><option value="construcciones">Construcciones y edificaciones (2,22 % anual)</option><option value="maquinaria">Maquinaria y equipos (10 %)</option><option value="muebles">Muebles y enseres (10 %)</option><option value="transporte">Flota y equipo de transporte terrestre (10 %)</option><option value="medico">Equipo médico científico (12,5 %)</option><option value="computacion">Equipo de computación (20 %)</option><option value="comunicacion">Equipo de comunicación (20 %)</option></select></div>
+            <div class="campo"><label for="dp-vida">Vida útil, en años</label><input id="dp-vida" type="number" inputmode="decimal" placeholder="Ej. 10"></div>
+            <div class="campo"><label for="dp-adq">Fecha de adquisición</label><input id="dp-adq" type="date"></div>
+            <div class="campo"><label for="dp-corte">Fecha de corte</label><input id="dp-corte" type="date"></div>
+        </div>
+        <div class="generador-acciones">
+            <button type="button" id="dp-calcular" class="boton boton-oro">Calcular</button>
+            <span id="dp-error" class="generador-aviso" role="alert"></span>
+        </div>
+        <div id="dp-resultado" class="generador-vista" hidden></div>
+    </div>
+
+<div class="pdf-bloque">
+    <div class="pdf-texto">
+    <div class="seccion-titulo" style="margin-top:42px"><div class="linea-oro"></div><h2>Así sale el cálculo en PDF con VerumIA</h2></div>
+    <p>Esta página es solo <strong>demostrativa</strong>: sirve para ver cómo funciona el cálculo y no se puede imprimir ni descargar desde aquí. El documento que se presenta lo genera <a href="verumia.html">VerumIA</a>: un PDF con su membrete, listo para anexar a una demanda, una reclamación o un derecho de petición.</p>
+    <ul class="lista-limpia">
+        <li><strong>Su logo y datos de contacto</strong> en el encabezado y en el pie de cada página, con el formato de un documento profesional.</li>
+        <li><strong>Los datos del bien</strong>: valor de adquisición, valor residual, vida útil y fechas.</li>
+        <li><strong>La memoria de cálculo:</strong> la fórmula aplicada paso a paso, con el resultado de cada concepto, para que el juez, la entidad o la contraparte puedan verificar cómo se llegó a la cifra.</li>
+        <li><strong>También en Word</strong>, para ajustarlo, y con la opción de guardarlo en el expediente del caso.</li>
+    </ul>
+    <table class="cp-tabla cp-compara">
+        <tr><td></td><td><strong>Gratis (esta página)</strong></td><td><strong>VerumIA</strong></td></tr>
+        <tr><td>Resultado final</td><td>Sí</td><td>Sí</td></tr>
+        <tr><td>Paso a paso (memoria de cálculo)</td><td>Solo un resumen</td><td>Completo, con la fórmula de cada concepto</td></tr>
+        <tr><td>PDF con su logo y datos de contacto</td><td>No</td><td>Sí</td></tr>
+        <tr><td>Word para ajustarlo</td><td>No</td><td>Sí</td></tr>
+        <tr><td>Guardarlo en el expediente del caso</td><td>No</td><td>Sí</td></tr>
+        <tr><td>Imprimir o descargar</td><td>No</td><td>Sí</td></tr>
+    </table>
+    <p style="margin-top:14px">Así el cálculo que anexa a la demanda o a la reclamación llega con el nivel de detalle que pida el despacho, la entidad o la contraparte, y con el mismo formato que el resto de sus documentos.</p>
+    <div class="generador-acciones"><a class="boton boton-oro" href="verumia.html">Conocer VerumIA</a><a class="boton boton-linea" target="_blank" rel="noopener" href="https://wa.me/573202413579?text=Hola%2C%20quiero%20conocer%20VerumIA%20y%20ver%20el%20c%C3%A1lculo%20en%20PDF">Pedir una demostración por WhatsApp</a></div>
+    <div class="seccion-titulo" style="margin-top:42px"><div class="linea-oro"></div><h2>Cómo se calcula</h2></div>
+    <div class="rejilla rejilla-3">
+        <div class="tarjeta"><h3>Depreciación mensual</h3><p>(Valor de adquisición − valor residual) ÷ meses de vida útil. Es el método de línea recta: la misma cuota cada mes.</p></div>
+        <div class="tarjeta"><h3>Acumulada y valor en libros</h3><p>La depreciación mensual se multiplica por los meses transcurridos hasta la fecha de corte (mes de 30 días) sin pasar de la vida útil. El valor en libros es el costo menos lo depreciado, sin bajar del valor residual.</p></div>
+        <div class="tarjeta"><h3>Tasas fiscales</h3><p>Para el impuesto de renta, la tasa anual deducible no puede superar las máximas que fije el Gobierno; si no hay reglamento, el parágrafo 1 del art. 137 del Estatuto Tributario trae tasas por defecto, que el selector usa para sugerir la vida útil.</p></div>
+    </div>
+    <p style="margin-top:18px">Es una referencia contable: no es un avalúo comercial y el valor de mercado del bien puede ser muy distinto. Los métodos de depreciación para quienes llevan contabilidad son los de la técnica contable (art. 134 del Estatuto Tributario); verifique las tasas máximas vigentes.</p>
+    <div class="seccion-titulo" style="margin-top:42px"><div class="linea-oro"></div><h2>Preguntas frecuentes</h2></div>
+    <details class="pregunta"><summary>¿Qué es la depreciación en línea recta?</summary><p>Es repartir el costo del bien, menos su valor residual, en partes iguales durante su vida útil.</p></details>
+    <details class="pregunta"><summary>¿Sirve como avalúo del bien?</summary><p>No. El valor en libros es un dato contable; el valor comercial depende del mercado y del estado del bien. Para un avalúo se necesita un perito.</p></details>
+    <details class="pregunta"><summary>¿Qué tasa de depreciación se acepta para el impuesto de renta?</summary><p>La que corresponda según la técnica contable, sin exceder las tasas máximas que determine el Gobierno; el art. 137 del Estatuto Tributario trae tasas por defecto si no hay reglamento. Verifique la norma vigente.</p></details>
+    <details class="pregunta"><summary>¿Esto es asesoría jurídica o contable?</summary><p>No. Es una referencia. Para revisar su caso, escriba por WhatsApp con los documentos.</p></details>
+    </div>
+    <div class="pdf-vista">
+    <div class="muestra-pdf"><figure><img src="img/muestras/muestra-depreciacion-1.jpg" alt="Ejemplo de PDF de VerumIA con la depreciación de un bien: datos, resultado y memoria de cálculo" width="765" height="990" loading="lazy" draggable="false"><figcaption>Resultado y memoria de cálculo</figcaption></figure></div>
+    <p class="muestra-nota"><em>Ejemplo con datos ficticios, solo para ilustrar el formato.</em></p>
+    </div>
+    </div>
+    <p>Vea también la <a href="calculadora-valor-presente-neto.html">calculadora de valor presente neto</a>. Para revisar el caso: <a href="medico-y-abogado-colombia.html">médico y abogado en Colombia</a>.</p>
+    <p>Este cálculo es una muestra de lo que hace <a href="verumia.html">VerumIA</a>, el asistente jurídico con IA para abogados y peritos, que genera el cálculo con su memoria y su detalle.</p>
+
+</div>
+</section>
+
+
+<section class="banda-final">
+<div class="contenedor">
+    <h2>¿Necesita un <em>concepto</em> sobre su caso?</h2>
+    <p>Escríbame directamente: respuesta personal, sin intermediarios. Con la historia clínica y los documentos, puedo decirle qué es posible y qué no.</p>
+    <div class="botones">
+        <a href="https://wa.me/573202413579?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20especializada" class="boton boton-oro" target="_blank" rel="noopener">WhatsApp 320 241 3579</a>
+        <a href="mailto:edmlegal.especializados@gmail.com" class="boton boton-linea">edmlegal.especializados@gmail.com</a>
+        <a href="perfil.html" class="boton boton-linea">Ver perfil profesional →</a>
+    </div>
+    <p style="margin-top:28px;font-size:.85rem;opacity:.8">Información general: no reemplaza la asesoría de su caso concreto ni garantiza resultados.</p>
+</div>
+</section>
+
+<footer class="pie">
+<div class="contenedor">
+    <div class="pie-rejilla">
+        <div>
+            <h4>Ecosistema Verum</h4>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="perfil.html">Perfil profesional</a></li>
+                <li><a href="libro.html">La Ingeniería de la Verdad</a></li>
+                <li><a href="perito-medico.html">Perito médico</a></li>
+                <li><a href="abogado-derecho-medico.html">Abogado en derecho médico</a></li>
+                <li><a href="negligencia-medica.html">Negligencia médica</a></li>
+                <li><a href="dictamen-pericial-medico-legal.html">Dictamen pericial médico-legal</a></li>
+                <li><a href="calificacion-perdida-capacidad-laboral-pcl.html">Calificación de PCL</a></li>
+                <li><a href="contradiccion-dictamen-pericial.html">Contradicción de dictamen</a></li>
+                <li><a href="soporte.html">Soporte y contacto</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Aplicaciones</h4>
+            <ul>
+                <li><a href="verumia.html">VerumIA</a></li>
+                <li><a href="lex-verum-pro.html">Lex Verum Pro</a></li>
+                <li><a href="verum-health.html">Verum Health</a></li>
+                <li><a href="verum-status.html">Verum Status</a></li>
+                <li><a href="calculadoras.html">Todas las calculadoras</a></li>
+                <li><a href="calculadora-pension.html">Calculadora de pensión</a></li>
+                <li><a href="calculadora-mesadas-pensionales-atrasadas.html">Calculadora de mesadas atrasadas</a></li>
+                <li><a href="calculadora-liquidacion-laboral.html">Calculadora de liquidación laboral</a></li>
+                <li><a href="calculadora-alimentos.html">Calculadora de alimentos atrasados</a></li>
+                <li><a href="calculadora-intereses-moratorios.html">Calculadora de intereses moratorios</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="privacidad-lex-verum-pro.html">Privacidad — Lex Verum Pro</a></li>
+                <li><a href="privacidad-verum-status.html">Privacidad — Verum Status</a></li>
+                <li><a href="privacidad-verum-psi.html">Privacidad — Verum Psi</a></li>
+                <li><a href="privacidad-verumia.html">Privacidad — VerumIA</a></li>
+                <li><a href="privacidad-sitio.html">Privacidad y cookies del sitio</a></li>
+                <li><a href="terminos.html">Términos de uso</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <ul>
+                <li><a href="mailto:edmlegal.especializados@gmail.com">edmlegal.especializados@gmail.com</a></li>
+                <li><a href="https://wa.me/573202413579" target="_blank" rel="noopener">WhatsApp +57 320 241 3579</a></li>
+                <li><a href="https://share.google/QhMDqxF3uhHueiyK8" target="_blank" rel="noopener">Ficha en Google</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-abajo">
+        <span>© 2026 Ecosistema Verum / EDM Legal Especializados SAS. Todos los derechos reservados.</span>
+        <span>Colombia</span>
+    </div>
+</div>
+</footer>
+
+<script src="js/interactivo.js" defer></script>
+<script src="js/contador.js" defer></script>
+</body>
+</html>
