@@ -48,7 +48,7 @@ def pagina(p):
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False, separators=(",", ":"))}</script>' for x in (app, faq, mig))
     scripts = "\n".join(f'<script src="js/{j}" defer></script>' for j in ["calc-comun.js"] + p.get("extra_js", []) + p["js"])
     cabeza = head + "\n" + ld + "\n" + scripts + "\n" + L[31] + "\n</head>\n"
-    cuerpo = "\n".join(L[33:381])
+    cuerpo = "\n".join(L[33:386])
 
     campos = "\n            ".join(p["campos"])
     portada = f'''<section class="portada">
@@ -109,7 +109,7 @@ def pagina(p):
 </section>
 
 '''
-    resto = "\n".join(L[458:])
+    resto = "\n".join(L[463:])
     return cabeza + cuerpo + "\n" + portada + pdf + como + vista + resto
 
 
