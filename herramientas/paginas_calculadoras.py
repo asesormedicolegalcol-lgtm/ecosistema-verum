@@ -26,13 +26,13 @@ PAGINAS = [
               "calendario, duplicación del parágrafo 1 y maniobras dilatorias. Referencia."),
         etiqueta="Herramienta gratuita · Derecho penal · Ley 906 de 2004, art. 317",
         h1="Calculadora de <em>vencimiento de términos</em> para libertad",
-        intro=("Cuente los días de las causales 4, 5 y 6 del art. 317 y conozca la fecha en que vence el término. El cálculo se hace en su navegador: "
+        intro=("Cuente los días de las causales del art. 317 que se miden por términos (numerales 4, 5 y 6) y conozca la fecha en que vence. Las demás causales (pena cumplida, preclusión, absolución, principio de oportunidad o acuerdo) no dependen de días. El cálculo se hace en su navegador: "
                "ningún dato sale de su equipo."),
         campos=[
-            campo("cl-causal", "Causal del art. 317", seleccion("cl-causal", [
-                ("imputacion", "4. De la imputación al escrito de acusación (60 días)"),
-                ("acusacion", "5. Del escrito de acusación al inicio del juicio (120 días)"),
-                ("juicio", "6. Del inicio del juicio a la lectura de fallo (150 días)")])),
+            campo("cl-causal", "¿Qué término quiere contar? (causales del art. 317 que se miden en días)", seleccion("cl-causal", [
+                ("imputacion", "Imputación a escrito de acusación: 60 días"),
+                ("acusacion", "Escrito de acusación a inicio del juicio: 120 días"),
+                ("juicio", "Inicio del juicio a lectura de fallo: 150 días")])),
             campo("cl-hito", "Fecha en que empieza a contarse el término", entrada("cl-hito", tipo="date")),
             campo("cl-corte", "Fecha de corte", entrada("cl-corte", tipo="date")),
             campo("cl-amp", "¿Se duplican los términos (parágrafo 1)?", seleccion("cl-amp", [
