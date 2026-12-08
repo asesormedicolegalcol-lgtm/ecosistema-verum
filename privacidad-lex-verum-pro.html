@@ -383,9 +383,9 @@
 <div class="documento">
 
     <h2>Política de Privacidad — Lex Verum Pro</h2>
-    <p class="fecha-doc">Plataforma profesional de gestión jurídica y pericial · Última actualización: 9 de mayo de 2026</p>
+    <p class="fecha-doc">Plataforma profesional de gestión jurídica y pericial · Versión 2 · Última actualización: 8 de diciembre de 2026</p>
 
-    <p>Esta Política de Privacidad describe cómo Lex Verum recopila, procesa, almacena y protege la información utilizada dentro de la aplicación.</p>
+    <p>Esta Política de Privacidad describe cómo Lex Verum (aplicación Android, identificador <code>com.edmlegal.lexverum</code>), de EDM Legal Especializados SAS, recopila, procesa, almacena y protege la información utilizada dentro de la aplicación. Se rige por la Ley 1581 de 2012 de Colombia (Habeas Data).</p>
 
     <h3>1. Información general</h3>
     <p>Lex Verum es una herramienta tecnológica diseñada para asistir a abogados, peritos, investigadores, auxiliares de justicia y demás profesionales en la grabación de audiencias, generación de transcripciones, organización de evidencia y elaboración de documentos técnicos apoyados por inteligencia artificial.</p>
@@ -393,16 +393,19 @@
     <h3>2. Permisos utilizados por la aplicación</h3>
     <p>La aplicación puede solicitar los siguientes permisos:</p>
     <ul>
-        <li><strong>Micrófono:</strong> para grabar audios cuando el usuario lo solicite.</li>
-        <li><strong>Almacenamiento:</strong> para guardar grabaciones, documentos y reportes.</li>
-        <li><strong>Internet:</strong> para servicios opcionales de procesamiento mediante inteligencia artificial.</li>
-        <li><strong>Notificaciones:</strong> para informar sobre procesos completados o eventos relevantes.</li>
+        <li><strong>Micrófono</strong> y <strong>servicio en primer plano de micrófono:</strong> para grabar audiencias solo cuando el usuario inicia la grabación; mientras graba, Android muestra una notificación permanente.</li>
+        <li><strong>Captura de pantalla</strong> (servicio en primer plano de proyección de pantalla): para grabar la pantalla únicamente cuando el usuario lo pide y acepta el aviso del sistema.</li>
+        <li><strong>Cámara:</strong> para fotografiar evidencia y leer el código QR de emparejamiento con VerumIA de escritorio.</li>
+        <li><strong>Ubicación aproximada y precisa:</strong> una sola lectura puntual al subir una foto o un PDF como evidencia, para anotar el lugar; no hay seguimiento continuo.</li>
+        <li><strong>Internet y cambio de multidifusión Wi-Fi:</strong> para las funciones de inteligencia artificial, «Apoyo en audiencia», la tienda de Google Play y para encontrar en la red local el programa VerumIA de escritorio del propio usuario.</li>
+        <li><strong>Notificaciones, vibración, alarmas exactas e inicio del dispositivo:</strong> para los avisos de la Agenda y de las alertas de términos, y para reprogramarlos al reiniciar el teléfono. La alarma exacta es opcional: si el usuario no la concede, los avisos llegan de forma aproximada.</li>
+        <li><strong>Compras (Google Play Billing):</strong> para comprar planes y paquetes de minutos. El pago lo procesa Google; Lex Verum no recibe datos de tarjetas.</li>
     </ul>
-    <p>Ningún permiso es utilizado para actividades ocultas o no autorizadas.</p>
+    <p>Ningún permiso es utilizado para actividades ocultas o no autorizadas. El usuario puede revocarlos en los ajustes de Android.</p>
 
     <h3>3. Grabación y procesamiento de audio</h3>
     <p>Las grabaciones son iniciadas exclusivamente por decisión del usuario. Lex Verum <strong>no activa el micrófono de forma automática</strong> ni realiza grabaciones en segundo plano sin intervención del usuario.</p>
-    <p>Los archivos de audio pueden ser procesados localmente o mediante servicios externos de inteligencia artificial cuando el usuario utilice funciones de transcripción o análisis automatizado.</p>
+    <p>Los archivos de audio pueden ser procesados localmente o mediante servicios externos de inteligencia artificial cuando el usuario utilice funciones de transcripción o análisis automatizado. La grabación consume minutos del saldo del usuario (plan o paquete comprado en Google Play).</p>
 
     <h3>4. Inteligencia artificial y transcripciones</h3>
     <p>Lex Verum puede utilizar modelos de inteligencia artificial para generar:</p>
@@ -418,6 +421,7 @@
     <h3>5. Conservación de la información</h3>
     <p>Por defecto, los archivos creados por Lex Verum permanecen almacenados en el dispositivo del usuario.</p>
     <p>Lex Verum <strong>no comercializa, vende ni comparte</strong> grabaciones, transcripciones o documentos con terceros para fines publicitarios.</p>
+    <p>Las audiencias, alertas, claves de inteligencia artificial y demás datos de la aplicación se guardan en el teléfono, no se incluyen en la copia de seguridad en la nube de Google y se borran al desinstalar la aplicación o borrar sus datos. EDM no mantiene servidores con esa información. La única excepción es «Apoyo en audiencia», descrita en el numeral 8.</p>
 
     <h3>6. Datos personales</h3>
     <p>El usuario reconoce que los audios grabados pueden contener datos personales, datos sensibles o información confidencial.</p>
@@ -434,7 +438,10 @@
     <p>El usuario declara que posee las autorizaciones, facultades o bases legales necesarias para registrar, almacenar, procesar y utilizar la información contenida en los audios tratados mediante la aplicación. El usuario asume toda responsabilidad derivada del uso indebido de la plataforma.</p>
 
     <h3>8. Servicios de terceros</h3>
-    <p>Algunas funciones pueden utilizar servicios tecnológicos de terceros para transcripción o procesamiento de lenguaje natural. Dichos proveedores pueden operar bajo sus propias políticas de privacidad.</p>
+    <p>Algunas funciones pueden utilizar servicios tecnológicos de terceros para transcripción o procesamiento de lenguaje natural. El usuario configura sus propias claves de acceso a esos servicios; el texto o el audio que envíe viaja directamente del teléfono al proveedor elegido, que opera bajo su propia política de privacidad. EDM no recibe ni guarda esas claves ni su contenido.</p>
+    <p><strong>VerumIA de escritorio.</strong> Si el usuario empareja la aplicación con el programa VerumIA de su despacho, la comunicación se hace dentro de su red local, por HTTP (sin cifrar), con el equipo que el usuario mismo autorizó. Esa información no pasa por servidores de EDM.</p>
+    <p><strong>Apoyo en audiencia.</strong> Esta función usa un servicio de salas operado por EDM en la infraestructura de Cloudflare. Guarda temporalmente el código de la sala, un PIN de cuatro dígitos, un secreto de acceso, un resumen irreversible de la licencia que la creó, el número de mensajes y un identificador aleatorio de cada celular o navegador. Los nombres, profesiones y mensajes de los participantes solo se transmiten entre ellos: el servicio no los guarda ni los lee. La imagen y el audio viajan directamente entre dispositivos y, si no es posible, cifrados por un servidor de reenvío de Cloudflare. La información de la sala se borra a las 24 horas de vencer (la sala dura 6 horas) o al instante si el asesor la cierra. La conexión es cifrada (HTTPS/WSS).</p>
+    <p><strong>Google Play.</strong> Las compras, suscripciones y su verificación las procesa Google Play Billing, bajo la política de privacidad de Google.</p>
 
     <h3>9. Seguridad</h3>
     <p>Implementamos medidas razonables de seguridad destinadas a proteger la información almacenada dentro de la aplicación. Sin embargo, ningún sistema informático puede garantizar seguridad absoluta.</p>
@@ -446,7 +453,7 @@
     <p>Nos reservamos el derecho de actualizar esta Política de Privacidad en cualquier momento. Las modificaciones entrarán en vigor desde su publicación.</p>
 
     <h3>12. Contacto</h3>
-    <p>Para consultas relacionadas con privacidad o protección de datos: <a href="mailto:edmlegal.especializados@gmail.com">edmlegal.especializados@gmail.com</a></p>
+    <p>Para consultas o solicitudes de acceso, corrección o supresión de datos (Ley 1581 de 2012): <a href="mailto:edmlegal.especializados@gmail.com">edmlegal.especializados@gmail.com</a></p>
 
     <p style="margin-top:30px;padding-top:18px;border-top:1px solid var(--borde);color:var(--texto-suave);font-size:.9rem">© 2026 Lex Verum. Todos los derechos reservados.</p>
 
