@@ -1,4 +1,4 @@
-/* Lex Verum Pro — componentes propios (sobre estilo.css + tema.css) */
+/* Lex Verum — componentes propios (sobre estilo.css + tema.css) */
 
 /* ---------- Marco de teléfono ---------- */
 .telefono{
@@ -120,3 +120,13 @@
 }
 
 @media (min-width:900px){.cols-3{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- Remodelación 2026-12: QR en el encabezado, nota, planes ---------- */
+.hero-descarga{display:flex;flex-wrap:wrap;align-items:center;gap:24px 28px}
+.qr-mini{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:10px 16px 10px 10px;color:var(--marca-oscuro);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.qr-mini:hover{transform:translateY(-3px);text-decoration:none}
+.qr-mini img{width:96px;height:96px;display:block}
+.qr-mini span{font-weight:700;font-size:.85rem;line-height:1.25;letter-spacing:.2px}
+.nota-pequena{font-size:.86rem;color:var(--texto-suave);max-width:62ch;margin:6px 0 0}
+#planes .tarjeta strong{font-size:1.15rem;color:var(--marca-oscuro)}
+@media (max-width:620px){.qr-mini{display:none}}
