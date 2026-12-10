@@ -44,10 +44,10 @@
 }
 
 /* 5. Tarjetas con elevación y botones más suaves */
-.home-folio .producto,.home-folio .tarjeta{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.home-folio .producto:hover,.home-folio .tarjeta:hover{transform:translateY(-8px);box-shadow:0 30px 64px rgba(11,31,59,.18)}
-.home-folio .boton{transition:transform .25s,box-shadow .25s,background .25s}
-.home-folio .boton:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,31,59,.2)}
+.producto,.tarjeta{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.producto:hover,.tarjeta:hover{transform:translateY(-8px);box-shadow:0 30px 64px rgba(11,31,59,.18)}
+.boton{transition:transform .25s,box-shadow .25s,background .25s}
+.boton:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,31,59,.2)}
 .home-folio .indice li{transition:transform .25s}
 .home-folio .indice li:hover{transform:translateX(6px)}
 
@@ -60,3 +60,11 @@
   .portada-texto>*,.portada-visual{opacity:1;transform:none;animation:none}
 }
 
+
+/* 7. Resto de paginas: entrada escalonada del encabezado (portada o hero) */
+body:not(.home-folio) .portada h1,body:not(.home-folio) .hero h1{opacity:0;transform:translateY(22px);animation:sube .8s cubic-bezier(.2,.8,.2,1) .10s forwards}
+body:not(.home-folio) .portada h1~p,body:not(.home-folio) .hero h1~p,body:not(.home-folio) .hero-texto{opacity:0;transform:translateY(22px);animation:sube .8s cubic-bezier(.2,.8,.2,1) .30s forwards}
+body:not(.home-folio) .portada h1~.botones,body:not(.home-folio) .hero h1~.botones{opacity:0;transform:translateY(22px);animation:sube .8s cubic-bezier(.2,.8,.2,1) .50s forwards}
+@media (prefers-reduced-motion:reduce){
+  body:not(.home-folio) .portada h1,body:not(.home-folio) .portada h1~*,body:not(.home-folio) .hero h1,body:not(.home-folio) .hero h1~*,body:not(.home-folio) .hero-texto{opacity:1;transform:none;animation:none}
+}
