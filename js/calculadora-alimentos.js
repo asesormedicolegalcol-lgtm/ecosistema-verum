@@ -11,7 +11,7 @@
   function incremento(anio, usarSmmlv, DL, ipc) {
     if (usarSmmlv) {
       var a = DL.smmlv[anio], b = DL.smmlv[anio - 1];
-      if (!a || !b) { throw new Error('No hay salario mínimo cargado para ' + (a ? anio - 1 : anio) + ' (la herramienta tiene datos de 2018 a 2026).'); }
+      if (!a || !b) { throw new Error('No hay salario mínimo cargado para ' + (a ? anio - 1 : anio) + ' (la herramienta tiene datos de 2018 a 2027).'); }
       return (a - b) / b * 100;
     }
     var previo = C.valorDe(ipc, anio - 2, 12), anterior = C.valorDe(ipc, anio - 1, 12);
