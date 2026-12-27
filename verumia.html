@@ -1577,6 +1577,23 @@
     selectorPlan.addEventListener("change", pintarResumen);
     pintarResumen();
 
+    // Promoción vigente: la decide el Worker de ventas por fecha, así que el aviso aparece y desaparece solo.
+    function anunciarPromocion(p, formato) {
+        var portada = document.querySelector("section.portada");
+        if (!portada || document.getElementById("aviso-promo")) return;
+        var hasta = p.promo_hasta.split("-").reverse().join("/");
+        var aviso = document.createElement("div");
+        aviso.id = "aviso-promo";
+        aviso.setAttribute("role", "status");
+        aviso.style.cssText = "background:#c9a227;color:#0b1f3a;text-align:center;padding:12px 16px;font-weight:600;line-height:1.45";
+        aviso.innerHTML = "Promoción de fin de año: <strong>40 % de descuento</strong> en la licencia anual — " +
+            "<s>" + formato.format(p.pesos_normal) + "</s> <strong>" + formato.format(p.pesos) + "</strong> (IVA incluido). " +
+            "<a href=\"#comprar\" style=\"color:#0b1f3a;text-decoration:underline\">Comprar</a>" +
+            "<div style=\"font-size:.8rem;font-weight:400\">Válida hasta el " + hasta + " (hora de Colombia), para 1 equipo comprado en línea.</div>";
+        portada.parentNode.insertBefore(aviso, portada);
+        aviso.querySelector("a").addEventListener("click", irAlBloqueDeCompra);
+    }
+
     // Los precios reales los fija el Worker de ventas (única fuente); lo escrito arriba es la copia por si no hay conexión.
     window.PRECIOS_VIVOS = fetch(API + "/v1/precios").then(function (r) { return r.ok ? r.json() : null; }).then(function (datos) {
         if (!datos || !datos.planes) return null;
@@ -1587,6 +1604,7 @@
             PLANES[p.id].precio = formato.format(p.pesos);
             var opcion = selectorPlan.querySelector('option[value="' + p.id + '"]');
             if (opcion) opcion.textContent = etiquetas[p.id] + " — " + PLANES[p.id].precio;
+            if (p.promo_hasta) anunciarPromocion(p, formato);
         });
         pintarResumen();
         return datos;
