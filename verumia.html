@@ -1379,9 +1379,19 @@
 
         <div class="calculadora-controles">
 
+            <div role="group" aria-label="Tipo de venta" style="display:flex;gap:8px;margin-bottom:14px">
+                <button type="button" class="tipo-venta" data-tipo="individual" aria-pressed="true">Venta individual<small>1 o 2 equipos</small></button>
+                <button type="button" class="tipo-venta" data-tipo="corporativa" aria-pressed="false">Venta corporativa<small>3 o más equipos</small></button>
+            </div>
+            <style>
+                .tipo-venta{flex:1;padding:10px 8px;border:1px solid var(--borde);border-radius:10px;background:var(--superficie,#fff);font:inherit;font-weight:700;color:var(--texto);cursor:pointer}
+                .tipo-venta small{display:block;font-weight:400;font-size:.76rem;opacity:.75}
+                .tipo-venta[aria-pressed="true"]{border-color:#0b1f3a;background:#0b1f3a;color:#fff}
+            </style>
+
             <label for="calc-equipos">
                 Número de equipos
-                <input type="number" id="calc-equipos" min="1" step="1" value="1" inputmode="numeric">
+                <input type="number" id="calc-equipos" min="1" max="2" step="1" value="1" inputmode="numeric">
             </label>
 
             <label for="calc-plazo">
@@ -1419,8 +1429,8 @@
                 <span>(Opcional) Autorizo que me contacten con información comercial y novedades de VerumIA. Puedo retirar esta autorización cuando quiera.</span>
             </label>
 
-            <p style="font-size:.82rem;color:var(--texto-suave);margin-top:2px">
-                El precio por equipo baja con cada equipo adicional, hasta llegar al valor mínimo en 10 o más.
+            <p id="calc-nota-tipo" style="font-size:.82rem;color:var(--texto-suave);margin-top:2px">
+                1 equipo puedes comprarlo en línea abajo; para 2, el precio por equipo es un poco menor y se pide con esta cotización.
             </p>
 
         </div>
@@ -1465,7 +1475,7 @@
     </div>
 
     <p style="text-align:center;color:var(--texto-suave);font-size:.85rem;margin-top:18px">
-        Precios en pesos colombianos (COP), IVA incluido. Para <strong>1 equipo</strong> puedes comprar y recibir tu licencia al instante en el bloque «Compra en línea» de abajo. Para <strong>2 o más equipos</strong>, solicita la cotización: el vendedor te confirma el valor y te entrega las licencias.
+        Precios en pesos colombianos (COP), IVA incluido. Para <strong>1 equipo</strong> puedes comprar y recibir tu licencia al instante en el bloque «Compra en línea» de abajo. Para <strong>2 equipos</strong> (venta individual) o <strong>3 o más</strong> (venta corporativa), solicita la cotización: el vendedor te confirma el valor y te entrega las licencias.
     </p>
 
     <div id="comprar" class="calculadora-precio" style="margin-top:36px;scroll-margin-top:90px">
@@ -1589,7 +1599,7 @@
         aviso.innerHTML = "Promoción de fin de año: <strong>40 % de descuento</strong> en la licencia anual — " +
             "<s>" + formato.format(p.pesos_normal) + "</s> <strong>" + formato.format(p.pesos) + "</strong> (IVA incluido). " +
             "<a href=\"#comprar\" style=\"color:#0b1f3a;text-decoration:underline\">Comprar</a>" +
-            "<div style=\"font-size:.8rem;font-weight:400\">Válida hasta el " + hasta + " (hora de Colombia), para 1 equipo comprado en línea.</div>";
+            "<div style=\"font-size:.8rem;font-weight:400\">Válida hasta el " + hasta + " (hora de Colombia), en venta individual: 1 o 2 equipos.</div>";
         portada.parentNode.insertBefore(aviso, portada);
         aviso.querySelector("a").addEventListener("click", irAlBloqueDeCompra);
     }
@@ -1799,9 +1809,9 @@
     // entre esos puntos, redondeados a miles de peso. 10 o más usa el
     // mismo precio que el equipo 10 (el piso).
     var TABLA_PRECIOS = {
-        trimestral: [null, 440000, 400000, 360000, 353000, 347000, 340000, 335000, 330000, 325000, 320000],
-        semestral: [null, 735000, 717500, 630000, 618000, 607000, 595000, 586000, 578000, 569000, 560000],
-        anual: [null, 1320000, 1260000, 1080000, 1060000, 1040000, 1020000, 1005000, 990000, 975000, 960000]
+        trimestral: [null, 440000, 420000, 360000, 353000, 347000, 340000, 335000, 330000, 325000, 320000],
+        semestral: [null, 735000, 725000,630000, 618000, 607000, 595000, 586000, 578000, 569000, 560000],
+        anual: [null, 1320000, 1290000,1080000, 1060000, 1040000, 1020000, 1005000, 990000, 975000, 960000]
     };
 
     var NOMBRES_PLAZO = { trimestral: "trimestral", semestral: "semestral", anual: "anual" };
@@ -1809,8 +1819,45 @@
     // El precio de 1 equipo lo fija el Worker de ventas; el resto de la tabla (varios equipos) es solo de este sitio.
     (window.PRECIOS_VIVOS || Promise.resolve(null)).then(function (datos) {
         if (!datos) return;
-        datos.planes.forEach(function (p) { if (TABLA_PRECIOS[p.id] && p.pesos > 0) TABLA_PRECIOS[p.id][1] = p.pesos; });
+        datos.planes.forEach(function (p) {
+            if (!TABLA_PRECIOS[p.id] || !(p.pesos > 0)) return;
+            TABLA_PRECIOS[p.id][1] = p.pesos;
+            if (p.promo_hasta) TABLA_PRECIOS[p.id][2] = p.pesos;     // la promoción cubre toda la venta individual
+        });
+        pintarTipo();
+        actualizar();
     });
+
+    // Venta individual (1 o 2 equipos) y corporativa (3 o más).
+    var botonesTipo = document.querySelectorAll(".tipo-venta");
+
+    function tipoDeVenta() { return (parseInt(campoEquipos.value, 10) || 1) >= 3 ? "corporativa" : "individual"; }
+
+    function pintarTipo(tipo) {
+        tipo = tipo || tipoDeVenta();
+        var corporativa = tipo === "corporativa";
+        Array.prototype.forEach.call(botonesTipo, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tipo") === tipo)); });
+        campoEquipos.min = corporativa ? "3" : "1";
+        if (corporativa) campoEquipos.removeAttribute("max"); else campoEquipos.max = "2";
+        Array.prototype.forEach.call(campoPlazo.options, function (o) {
+            var precios = TABLA_PRECIOS[o.value].slice(corporativa ? 3 : 1, corporativa ? 11 : 3);
+            o.textContent = o.value.charAt(0).toUpperCase() + o.value.slice(1) + " — desde " +
+                "$" + Math.min.apply(null, precios).toLocaleString("es-CO") + " por equipo";
+        });
+        document.getElementById("calc-nota-tipo").textContent = corporativa
+            ? "El precio por equipo baja con cada equipo adicional, hasta llegar al valor mínimo en 10 o más."
+            : "1 equipo puedes comprarlo en línea abajo; 2 equipos se piden con esta cotización.";
+    }
+
+    Array.prototype.forEach.call(botonesTipo, function (b) {
+        b.addEventListener("click", function () {
+            var tipo = b.getAttribute("data-tipo");
+            if (tipo !== tipoDeVenta()) campoEquipos.value = tipo === "corporativa" ? 3 : 1;
+            pintarTipo(tipo);
+            actualizar();
+        });
+    });
+    campoEquipos.addEventListener("change", function () { pintarTipo(); });
 
     var formatoCOP = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 
@@ -1912,7 +1959,7 @@
         var correo = campoCorreo.value.trim();
         var referido = campoReferido.value.trim();
 
-        var mensajeWhatsapp = "Hola, quiero solicitar una licencia de VerumIA: " + cantidad +
+        var mensajeWhatsapp = "Hola, quiero solicitar una licencia de VerumIA (venta " + tipoDeVenta() + "): " + cantidad +
             " equipo(s), plazo " + plazoTexto + ", total estimado " + formatoCOP.format(total) +
             ". Mi nombre: " + nombre + ". Mi correo: " + correo + ".";
 
@@ -1927,6 +1974,7 @@
         var datosCorreo = new FormData();
         datosCorreo.append("nombre", campoNombre.value.trim());
         datosCorreo.append("correo_solicitante", campoCorreo.value.trim());
+        datosCorreo.append("tipo_de_venta", tipoDeVenta());
         datosCorreo.append("equipos", cantidad);
         datosCorreo.append("plazo", NOMBRES_PLAZO[campoPlazo.value]);
         datosCorreo.append("total_estimado", formatoCOP.format(total));
@@ -1958,6 +2006,7 @@
 
     });
 
+    pintarTipo();
     actualizar();
 
 })();
