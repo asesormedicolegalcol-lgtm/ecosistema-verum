@@ -1478,10 +1478,25 @@
         Precios en pesos colombianos (COP), IVA incluido. Para <strong>1 equipo</strong> puedes comprar y recibir tu licencia al instante en el bloque «Compra en línea» de abajo. Para <strong>2 equipos</strong> (venta individual) o <strong>3 o más</strong> (venta corporativa), solicita la cotización: el vendedor te confirma el valor y te entrega las licencias.
     </p>
 
-    <div id="comprar" class="calculadora-precio" style="margin-top:36px;scroll-margin-top:90px">
+    <div id="comprar" style="margin-top:36px;scroll-margin-top:90px">
+    <div style="border:1px solid var(--borde);border-radius:12px;background:var(--superficie,#fff);color:var(--texto);padding:22px 24px;text-align:left">
+        <h3 style="margin:0 0 6px">Compra tu licencia desde VerumIA, sin copiar ningún código</h3>
+        <p style="margin:0 0 12px">El programa reconoce tu equipo, te lleva a Wompi y activa la licencia solo. No tienes que esperar a que termine la prueba: puedes pagar el mismo día que lo instalas.</p>
+        <ol style="margin:0 0 14px;padding-left:20px;line-height:1.7">
+            <li>Descarga e instala VerumIA en el computador donde lo vas a usar, y crea tu usuario.</li>
+            <li>Entra a <strong>Configuración → Licencia → Comprar o renovar en línea</strong>.</li>
+            <li>Elige el plan y paga. La licencia queda instalada en ese equipo.</li>
+        </ol>
+        <p id="compra-precios" style="margin:0 0 14px;font-size:.92rem">Trimestral $440.000 · Semestral $735.000 · Anual $1.320.000 (IVA incluido, 1 equipo)</p>
+        <button type="button" class="boton boton-oro" style="cursor:pointer;border:none;font-family:inherit;font-size:1rem" onclick="document.getElementById('demo-boton-abrir').click()">Descargar VerumIA (Windows)</button>
+    </div>
+
+    <details id="compra-web" style="margin-top:14px">
+    <summary style="cursor:pointer;font-weight:600;padding:12px 4px">Ya tengo VerumIA instalado y prefiero pagar desde esta página</summary>
+    <div class="calculadora-precio" style="margin-top:8px">
         <div class="calculadora-controles">
             <h3 style="margin:0 0 6px">Compra en línea · 1 equipo</h3>
-            <p style="font-size:.9rem;color:var(--texto-suave);margin:0 0 10px">Paga con Wompi y recibe tu licencia en la pantalla al instante. Precio final con IVA incluido. Para varios equipos, usa la cotización de arriba.</p>
+            <p style="font-size:.9rem;color:var(--texto-suave);margin:0 0 10px">Paga con Wompi y recibe tu licencia en la pantalla al instante. Precio final con IVA incluido. Para varios equipos, usa la cotización de arriba. Necesitas la huella de tu equipo: está en VerumIA, en <strong>Configuración → Licencia</strong>.</p>
 
             <div style="margin:0 0 14px">
                 <span style="display:block;font-size:.78rem;color:var(--texto-suave);margin-bottom:6px">Medios de pago disponibles en Wompi</span>
@@ -1542,6 +1557,8 @@
             </button>
             <p style="font-size:.8rem;color:var(--texto-suave);margin-top:10px">Serás llevado a la página segura de Wompi para pagar. No guardamos datos de tu tarjeta.</p>
         </div>
+    </div>
+    </details>
     </div>
 </div>
 </section>
@@ -1617,6 +1634,9 @@
             if (p.promo_hasta) anunciarPromocion(p, formato);
         });
         pintarResumen();
+        document.getElementById("compra-precios").textContent = Object.keys(etiquetas).map(function (id) {
+            return etiquetas[id] + " " + PLANES[id].precio;
+        }).join(" · ") + " (IVA incluido, 1 equipo)";
         return datos;
     }).catch(function () { return null; });
 
