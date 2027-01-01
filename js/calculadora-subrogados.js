@@ -1,18 +1,18 @@
-/* Libertad condicional (Código Penal, art. 64, texto de la Ley 1709 de 2014: 3/5 partes de la pena) y redención de pena (Ley 65 de 1993, arts. 82, 97 y 98).
+/* Libertad condicional (Código Penal, art. 64, texto de la Ley 1709 de 2014: 3/5 partes de la pena) y redención de pena (Ley 65 de 1993, arts. 82, 97 y 98; Ley 2466 de 2025, art. 19; CSJ STP8152-2026).
  * Referencia: solo verifica el requisito de tiempo; el juez valora además el desempeño, el arraigo y la reparación a la víctima. Todo se calcula en el navegador. */
 (function (raiz) {
   'use strict';
   var C = raiz.CalcComun || require('./calc-comun.js');
   var FRACCION = 3 / 5;
 
-  /* pena: {meses, dias} (el mes se cuenta de 30 días); redención: trabajo y estudio 2 días = 1 día de pena; enseñanza 4 horas = 1 día de estudio. */
+  /* pena: {meses, dias} (el mes se cuenta de 30 días); redención: 3 días de trabajo o estudio = 2 días de pena; enseñanza 4 horas = 1 día de estudio. */
   function calcular(d) {
     var pena = (d.penaMeses || 0) * 30 + (d.penaDias || 0);
     if (!(pena > 0)) { throw new Error('Escribe la pena impuesta (meses y/o días).'); }
     var fisicos = Math.max(d.diasFisicos || 0, 0);
     var trabajo = Math.max(d.diasTrabajo || 0, 0), estudio = Math.max(d.diasEstudio || 0, 0), ensenanza = Math.max(d.horasEnsenanza || 0, 0);
     var diasEstudioTotal = estudio + ensenanza / 4;
-    var redimidos = (trabajo + diasEstudioTotal) / 2;
+    var redimidos = (trabajo + diasEstudioTotal) * 2 / 3;
     var cumplidos = fisicos + redimidos, requeridos = pena * FRACCION, faltan = Math.max(requeridos - cumplidos, 0);
     return { pena: pena, fisicos: fisicos, redimidos: redimidos, cumplidos: cumplidos, requeridos: requeridos, cumple: cumplidos >= requeridos, faltan: faltan,
              sinRedimir: Math.max(pena - cumplidos, 0), porcentaje: cumplidos / pena * 100 };
@@ -43,7 +43,7 @@
         h += '<p class="cp-nota">Si no se redimiera ningún día más, el requisito de tiempo se cumpliría hacia el ' + e.getUTCDate() + ' de ' + MESES[e.getUTCMonth()] + ' de ' + e.getUTCFullYear() + '. Cada día adicional de trabajo o estudio lo adelanta.</p>';
       }
       var notas = ['El tiempo es solo uno de los requisitos del art. 64 del Código Penal: el juez también valora el desempeño y comportamiento en el tratamiento penitenciario, el arraigo familiar y social, y la reparación a la víctima o el aseguramiento de su pago, y puede haber delitos excluidos de subrogados.',
-        'Redención: 2 días de trabajo o de estudio redimen 1 día de pena (Ley 65 de 1993, arts. 82 y 97); en la enseñanza, cada 4 horas cuentan como un día de estudio (art. 98). Solo se reconocen los días que el juez de ejecución de penas apruebe según la evaluación y la conducta del interno (art. 101).',
+        'Redención: por cada 3 días de trabajo, estudio o enseñanza se abonan 2 días de pena (Ley 2466 de 2025, art. 19, para el trabajo; la Corte Suprema, STP8152-2026, lo extendió al estudio y la enseñanza, también por favorabilidad a periodos anteriores). Un día equivale a 8 horas de trabajo, 6 de estudio o 4 de enseñanza (Ley 65 de 1993, arts. 82, 97 y 98). Solo se reconocen los días que el juez de ejecución de penas apruebe según la evaluación y la conducta del interno (art. 101).',
         'La pena se cuenta con el mes de 30 días; verifique cómo la computa su despacho.'];
       h += notas.map(function (x) { return '<p class="cp-nota">' + C.esc(x) + '</p>'; }).join('') + C.salvedad +
         '<div class="generador-acciones"><a class="boton boton-oro" target="_blank" rel="noopener" href="https://wa.me/573202413579?text=Hola%2C%20us%C3%A9%20la%20calculadora%20de%20libertad%20condicional%20y%20quiero%20que%20revisen%20mi%20caso">Que revisen mi caso por WhatsApp</a></div>';
