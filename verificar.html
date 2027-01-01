@@ -53,7 +53,7 @@
         <table class="verif-tabla">
             <tr><th>Tipo de documento</th><td id="v-tipo"></td></tr>
             <tr><th>Fecha de emisión</th><td id="v-fecha"></td></tr>
-            <tr><th>Perito</th><td id="v-perito"></td></tr>
+            <tr><th>Emitido por</th><td id="v-perito"></td></tr>
             <tr><th>Expediente</th><td id="v-expediente"></td></tr>
             <tr><th>Huella (SHA-256)</th><td id="v-hash" class="verif-hash"></td></tr>
         </table>
@@ -84,6 +84,22 @@ const TIPOS = {
     dictamen_pcl: "Dictamen de Pérdida de Capacidad Laboral",
     concepto_pcl: "Concepto de Pérdida de Capacidad Laboral",
     dictamen_pericial: "Dictamen Pericial",
+    demanda: "Demanda",
+    demanda_simple: "Demanda",
+    conciliacion: "Solicitud de conciliación",
+    contestacion: "Contestación de demanda",
+    tutela: "Acción de tutela",
+    derecho_peticion: "Derecho de petición",
+    alegato_conclusion: "Alegato de conclusión",
+    recurso: "Recurso",
+    incidente: "Incidente",
+    escrito_juridico: "Escrito jurídico",
+    escrito_penal: "Escrito penal",
+    escrito_administrativo: "Escrito administrativo",
+    poder: "Poder",
+    analisis_caso: "Análisis de caso",
+    informe_viabilidad: "Informe de viabilidad",
+    concepto_medico_pericial: "Concepto médico pericial",
 };
 
 const $ = (id) => document.getElementById(id);
